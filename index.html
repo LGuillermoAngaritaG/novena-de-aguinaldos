@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novena de Navidad · Mi Novena</title>
+<meta name="description" content="Reza en familia la Novena de Aguinaldos colombiana del 16 al 24 de diciembre. Oraciones, consideraciones, gozos y villancicos.">
+<link rel="stylesheet" href="estilos.css">
+<script defer src="lecturas.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="bar">
+<a class="logo" href="./"><i style="--i:url(assets/book-open.svg)"></i>Mi Novena</a>
+<button id="help"><i style="--i:url(assets/circle-help.svg)"></i>Cómo rezar</button>
+<button id="music"><i style="--i:url(assets/music-2.svg)"></i>Villancicos</button>
+<button id="theme" aria-label="Modo oscuro"><i></i></button>
+</div>
+<div class="hero">
+<div class="kicker"><span>✦</span> Tradición colombiana</div>
+<h1>Novena de Navidad</h1>
+<div class="date"><i style="--i:url(assets/calendar-days.svg)"></i>Del 16 al 24 de diciembre</div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<nav id="days" aria-label="Días de la novena"></nav>
+<div class="layout">
+<aside>
+<button id="toggle" aria-expanded="false"><i style="--i:url(assets/list-ordered.svg)"></i>Pasos de la novena<i style="--i:url(assets/chevron-down.svg)"></i></button>
+<h2>Pasos de la novena</h2>
+<nav id="steps" aria-label="Pasos"></nav>
+</aside>
+<article id="reader">
+<div class="tools">
+<strong id="progress"></strong>
+<div class="size"><button id="less" aria-label="Disminuir letra">A−</button><button id="more" aria-label="Aumentar letra">A+</button></div>
+</div>
+<h2 id="title" tabindex="-1"></h2>
+<div class="rule">✦</div>
+<div id="content"></div>
+<div id="actions"></div>
+</article>
+</div>
+<footer>Mi Novena · <a href="https://github.com/LGuillermoAngaritaG/novena-de-aguinaldos">Código abierto en GitHub</a></footer>
+</main>
+<dialog><button aria-label="Cerrar" id="close"><i style="--i:url(assets/x.svg)"></i></button>
+<h2>Cómo rezar la novena</h2>
+<p>Del 16 al 24 de diciembre, reúnanse en familia o con amigos. Pueden encender una vela, compartir sus intenciones y turnarse para leer.</p>
+<ol>
+<li>Elijan la fecha y comiencen con la oración para todos los días.</li>
+<li>Lean la consideración de esa noche. Es la única lectura que cambia cada día.</li>
+<li>Recen las oraciones a la Virgen María, a San José y al Niño Jesús. Al final de cada una encontrarán las indicaciones para continuar.</li>
+<li>En los gozos, una persona lee cada estrofa y todos responden con el estribillo.</li>
+<li>Den gracias y canten juntos un villancico.</li>
+</ol>
+<p>Usa A− y A+ para ajustar la letra. Puedes volver a cualquier lectura desde «Pasos de la novena».</p>
+</dialog>
+</body></html>

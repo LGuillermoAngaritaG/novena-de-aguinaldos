@@ -1,0 +1,116 @@
+@font-face{font-family:Lora;src:url(assets/lora.woff2);font-display:swap}
+@font-face{font-family:DM;src:url(assets/dm-sans.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{--bg:#f8f6f0;--paper:#fffefa;--ink:#152e48;--muted:#566375;--border:#e7e2d7;--accent:#15594f;--tint:#e5f1eb;--gold:#946121;--body:#30343c;margin:0;background:var(--bg);color:var(--ink);font:16px DM,Arial,sans-serif}
+body.dark{--bg:#091929;--paper:#12263b;--ink:#fff5dc;--muted:#c5cddd;--border:#304359;--accent:#8adac4;--tint:#1c413f;--gold:#efbe75;--body:#f1ede4;color-scheme:dark}
+button,a{color:inherit}
+button,.logo,.date,.bar,.tools,.size,#actions,.kicker,.rule{display:flex;align-items:center;gap:9px}
+button{border:none;background:none;font:inherit;font-weight:600;cursor:pointer;justify-content:center;padding:0;min-height:42px;border-radius:10px}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled){background:var(--tint);color:var(--accent)}
+:focus-visible{outline:3px solid #da9737;outline-offset:2px}
+i{display:block;width:19px;height:19px;background:currentColor;mask:var(--i) center/contain no-repeat;flex:none}
+.wrap{width:min(1110px,92%);margin:auto}
+header{height:clamp(336px,23.33vw,440px);background:#102947 url(assets/noche.webp) center bottom/cover;color:#fff9e9}
+.bar{height:76px;gap:30px;border-bottom:1px solid #ffffff26}
+.logo{text-decoration:none;font:600 24px Lora,Georgia,serif;margin-right:auto}
+.logo i{width:29px;height:29px;color:#ffda88}
+.bar button{font-size:15px;font-weight:500;padding:0 5px}
+.bar button:hover:not(:disabled){background:#ffffff18;color:white}
+#theme{width:42px;border-radius:50%;border:1px solid #ffffff55}
+#theme i{--i:url(assets/moon.svg)}
+.dark #theme i{--i:url(assets/sun.svg)}
+.hero{padding-top:clamp(34px,3vw,55px)}
+.kicker,.tools strong{text-transform:uppercase;letter-spacing:.155em;font-weight:700;font-size:13px}
+.kicker,.date i{color:#ffda8b}
+.kicker span{font-size:21px}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;margin:0}
+h1{font-size:clamp(44px,4.6vw,72px);line-height:1.2;letter-spacing:-.035em;margin:7px 0 16px}
+.date{font-size:17px;font-weight:500}
+#days,article,aside,dialog{background:var(--paper);border:1px solid var(--border);border-radius:20px;box-shadow:0 4px 14px #3a291706}
+#days{margin-top:-39px;position:relative;padding:10px;display:flex;overflow:auto;gap:5px;box-shadow:0 6px 22px #2c251711;scroll-margin-top:10px;scrollbar-width:thin}
+#days button{flex:1 0 76px;flex-direction:column;gap:3px;height:68px;font-size:18px;border-radius:13px}
+#days span{font-size:14px;font-weight:500;color:var(--muted)}
+#days [aria-current=date],#next,#songs [aria-pressed=true]{background:#16594e;color:white}
+#days [aria-current=date] span{color:#edf6ee}
+.layout{display:grid;grid-template-columns:309px 1fr;gap:26px;margin-top:28px;align-items:start}
+aside{padding:24px 13px 16px;position:sticky;top:16px}
+aside h2{font-size:21px;margin:0 12px 18px}
+#toggle{display:none}
+#steps button{position:relative;justify-content:start;text-align:left;gap:12px;padding:11px 12px;width:100%;font-size:15px;min-height:56px;font-weight:500;color:var(--muted)}
+#steps span{display:grid;place-items:center;font:600 14px DM;width:29px;height:29px;border-radius:50%;border:1px solid var(--border);flex:none;background:var(--bg)}
+#steps [aria-current=step]{background:var(--tint);color:var(--accent);font-weight:700}
+#steps [aria-current=step] span{background:#16594e;color:white;border-color:transparent}
+article{min-width:0;padding:32px clamp(26px,3.6vw,58px) 40px}
+.tools{justify-content:space-between;color:var(--gold)}
+.tools strong{white-space:pre-wrap}
+.size{border:1px solid var(--border);border-radius:12px;gap:0;color:var(--ink)}
+.size button{width:49px;min-height:38px;font-size:16px}
+#more{font-size:19px}
+.size:before{content:'';height:20px;width:1px;background:var(--border);order:1}
+#more{order:2}
+article h2{font-size:clamp(30px,2.75vw,42px);letter-spacing:-.035em;line-height:1.24;margin:14px 0 12px;outline:none}
+.rule{color:#ce9a46;margin:16px 0 20px}
+.rule:before,.rule:after{content:'';height:1px;background:var(--border);flex:1}
+#content{font:22px/1.74 Lora,Georgia,serif;color:var(--body);overflow-wrap:anywhere}
+p{margin:0 0 1em;white-space:pre-line}
+#content>p:first-child:first-letter{font-size:2.85em;float:left;line-height:1;margin:.06em .1em 0 0;color:var(--accent);font-weight:600}
+blockquote{margin:1em 0;padding:1em;border-radius:14px;background:var(--tint);color:var(--accent)}
+blockquote p:last-child{margin-bottom:0}
+small{display:block;font:600 .8em/1.5 DM;margin-bottom:1em}
+#actions{margin-top:32px;justify-content:space-between}
+#next{padding:12px 18px;margin-left:auto}
+#next:hover{background:#0f453d;color:white}
+#songs{display:flex;gap:6px;flex-wrap:wrap}
+#songs button{font:600 16px DM;padding:8px 12px;border:1px solid var(--border)}
+iframe{border:0;width:100%;aspect-ratio:16/9;border-radius:14px;display:block;margin:18px 0 0}
+#player a{font:600 16px DM;color:var(--accent)}
+h3{margin:1em 0}
+footer{text-align:center;padding:34px;color:var(--muted);font-size:14px}
+dialog{color:var(--ink);padding:30px;line-height:1.6;max-width:min(92%,540px)}
+dialog::backdrop{background:#061f39aa}
+dialog h2{margin-bottom:16px}
+li{margin-bottom:10px}
+#close{float:right;width:42px}
+@media(max-width:960px){
+.layout{grid-template-columns:1fr;gap:14px;margin-top:16px}
+aside{position:static;padding:4px 14px;border-radius:14px}
+aside h2,#toggle[aria-expanded=false]~nav{display:none}
+#toggle{display:flex;width:100%;justify-content:start}
+#toggle i:last-child{margin-left:auto}
+#toggle[aria-expanded=true] i:last-child{transform:rotate(180deg)}
+header{background-position:57% bottom}
+}
+@media(max-width:700px){
+.wrap{width:94%}
+header{height:310px;background-size:auto 284px;background-position:78% bottom;background-color:#0e2948;background-image:linear-gradient(#0d2847 9%,transparent 40%),url(assets/noche.webp)}
+.bar{height:60px;gap:10px;padding:0 4px}
+.bar button{font-size:13px;padding:0;gap:4px}
+.bar button:not(#theme) i{display:none}
+.logo{font-size:18px;gap:6px}
+.logo i{width:22px}
+#theme{width:34px;min-height:34px}
+.hero{padding:19px 5px 0;text-shadow:0 2px 6px #0b2748}
+.kicker{font-size:10px}
+.kicker span{font-size:15px}
+h1{font-size:clamp(29px,8.6vw,44px);margin:4px 0 9px}
+.date{font-size:14px}
+#days{padding:6px;gap:2px;margin-top:-30px;border-radius:15px;scrollbar-width:none}
+#days button{height:56px;font-size:16px;flex-basis:19%}
+#days span{font-size:13px}
+article{padding:18px 5%;border-radius:16px}
+.tools strong{font-size:11px;letter-spacing:.1em}
+.size button{width:42px}
+article h2{font-size:28px}
+#content{line-height:1.62}
+#actions button{font-size:14px}
+#next{padding:11px}
+blockquote{padding:.6em}
+}
+@media(max-width:370px){.logo i{display:none}.bar{gap:7px}.bar button{font-size:12px}}
+header{background-repeat:no-repeat}
+@media(max-width:700px){
+ header{background-size:100% 100%,auto 233px;background-position:center,calc(50% + 50px) bottom;background-image:linear-gradient(#0d2847 25%,transparent 54%),url(assets/noche.webp)}
+ article h2{font-size:clamp(23px,6.45vw,30px)}
+ #days button{flex-basis:17.8%}
+}
