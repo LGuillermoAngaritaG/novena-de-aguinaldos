@@ -110,7 +110,7 @@ blockquote{padding:.6em}
 @media(max-width:370px){.logo i{display:none}.bar{gap:7px}.bar button{font-size:12px}}
 header{background-repeat:no-repeat}
 @media(max-width:700px){
- header{background-size:100% 100%,auto 233px;background-position:center,calc(50% + 50px) bottom;background-image:linear-gradient(#0d2847 25%,transparent 54%),url(assets/noche.webp)}
+ header{background-size:100% 100%,auto 233px;background-position:center,calc(50% - 106px) bottom;background-image:linear-gradient(#0d2847 25%,transparent 54%),url(assets/noche.webp)}
  article h2{font-size:clamp(23px,6.45vw,30px)}
  #days button{flex-basis:17.8%}
 }
