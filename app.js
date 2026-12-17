@@ -1,15 +1,17 @@
 const $ = id => document.getElementById(id)
-const steps = ['Oración para todos los días','Consideración del día','Oración a la Virgen María','Oración a San José','Oración al Niño Jesús','Gozos navideños','Villancicos']
-const songs = [
-  ['Noche de paz','eEKd8rM0qf0'],
-  ['Tutaina','0LkaKKh1RCg'],
-  ['Mi burrito sabanero','rL8mjg3bScA'],
-  ['Campana sobre campana','Is9ph9d0RDY'],
-  ['Los peces en el río','-TfahCACWJ8']
+const steps = [
+  ['inicio','Oración para todos los días'],
+  ['maria','Oración a la Virgen María'],
+  ['jose','Oración a San José'],
+  ['consideracion','Consideración del día'],
+  ['gozos','Gozos navideños'],
+  ['nino','Oración al Niño Jesús'],
+  ['villancicos','Villancicos']
 ]
+const oldSteps = ['inicio','consideracion','maria','jose','nino','gozos','villancicos']
 const [month,date] = new Intl.DateTimeFormat('en-US',{timeZone:'America/Bogota',month:'numeric',day:'numeric'}).format().split('/').map(Number)
 const today = month===12 && date>=16 && date<=24 ? date-15 : 1
-let day,step
+let day, step, song=0, karaoke=false
 function setting(key,value){
   try {
     if(value===undefined) return localStorage.getItem(key)
@@ -35,58 +37,214 @@ theme(setting('oscuro')==='true')
 $('theme').onclick=()=>theme(!document.body.classList.contains('dark'))
 $('help').onclick=()=>document.querySelector('dialog').showModal()
 $('close').onclick=()=>document.querySelector('dialog').close()
-$('music').onclick=()=>go(day,7)
 $('toggle').onclick=()=>$('toggle').setAttribute('aria-expanded',$('toggle').getAttribute('aria-expanded')!=='true')
-function go(d,s){
-  history.pushState(null,'','#dia-'+d+'-paso-'+s)
+
+// Los enlaces anteriores conservan su destino aunque cambie el orden de lectura.
+function route(hash){
+  if(typeof hash!=="string") return null
+  const m=hash.match(/^#dia-([1-9])-(?:paso-([1-7])|([a-z]+))$/)
+  if(!m) return null
+  const key=m[2]?oldSteps[m[2]-1]:m[3]
+  const index=steps.findIndex(([slug])=>slug===key)
+  return index<0?null:{day:+m[1],step:index}
+}
+const link=(d,s)=>'#dia-'+d+'-'+steps[s][0]
+const position=()=>({hash:link(day,step),y:scrollY,song,karaoke})
+function save(){
+  if(!$('resume').hidden) return
+  setting('lectura',JSON.stringify(position()))
+}
+let timer
+window.addEventListener('scroll',()=>{
+  clearTimeout(timer)
+  timer=setTimeout(save,300)
+})
+window.addEventListener('pagehide',save)
+function go(d,s,back=null){
+  history.pushState({back},'',link(d,s))
   render()
 }
-function showSong(n){
-  const [name,id]=songs[n]
-  $('player').innerHTML=`<iframe title="${name}" src="https://www.youtube-nocookie.com/embed/${id}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">${name} en YouTube ↗</a>`
-  Array.from($('songs').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+function restore(mark){
+  if(!route(mark?.hash)) return
+  history.pushState(null,'',mark.hash)
+  render(false,mark)
 }
+$('sing').onclick=$('music').onclick=()=>{
+  if(step===6) $('reader').scrollIntoView()
+  else go(day,6,position())
+}
+function offerResume(){
+  let mark
+  try{mark=JSON.parse(setting('lectura'))}catch{return}
+  const target=route(mark?.hash)
+  if(!target || (target.day===today && target.step===0 && !mark.y)) return
+  $('resume').hidden=false
+  $('continue').textContent='Continuar · Día '+target.day+' · '+steps[target.step][1]
+  $('continue').onclick=()=>restore(mark)
+  $('dismiss').onclick=()=>{ $('resume').hidden=true; save() }
+}
+
 const paragraphs=t=>t.replaceAll('\n\nAmén.', ' Amén.').split('\n\n').map(p=>`<p>${p}</p>`).join('')
-function reading(){
-  const {dias,oraciones,gozos,letra}=lecturas
-  if(step===2) return paragraphs(dias[day-1].texto)
-  if(step===6) return '<small>Después de cada estrofa, todos responden con el estribillo.</small>'+gozos.map((g,i)=>`<p><b>${i+1}.</b> ${g}</p><blockquote>Dulce Jesús mío, mi Niño adorado, ¡ven a nuestras almas! ¡Ven, no tardes tanto!</blockquote>`).join('')
-  if(step===7) return `<div id="songs">${songs.map(([name])=>`<button>${name}</button>`).join('')}</div><div id="player"></div><h3>Noche de paz</h3>${paragraphs(letra)}`
-  const [text,end]=oraciones[step===1?0:step-2]
-  let html=paragraphs(text)
-  if(end){
-    const [note,...rest]=end.split('\n\n')
-    html+='<blockquote><small>'+note+'</small>'+paragraphs(rest.join(' ').replaceAll('Amén. ','Amén.\n\n'))+'</blockquote>'
-  }else html+='<blockquote>Presenta en silencio la gracia que más necesitas.</blockquote>'
-  return html
+const cross='<blockquote><small>Todos · Señal de la cruz</small>En el nombre del Padre, del Hijo y del Espíritu Santo. Amén.</blockquote>'
+function reading(key){
+  const {dias,oraciones,gozos}=lecturas
+  if(key==='consideracion') return paragraphs(dias[day-1].texto)+'<small>Guarden un momento de silencio y compartan su reflexión.</small>'
+  if(key==='gozos'){
+    const response='<blockquote><small>Todos · Estribillo</small>Dulce Jesús mío, mi Niño adorado,\n¡ven a nuestras almas! ¡Ven, no tardes tanto!</blockquote>'
+    return response+gozos.map((g,i)=>`<small>Guía · ${i+1} de ${gozos.length}</small><p>${g}</p>`+(i<gozos.length-1?response:'')).join('')
+  }
+  if(key==='villancicos') return `
+    ${history.state?.back?'<button id="back">← Volver a la lectura</button>':''}
+    <div id="songs">${songs.map(({name})=>`<button>${name}</button>`).join('')}</div>
+    <h3 id="songName" aria-live="polite"></h3>
+    <div id="modes"><button id="normal">Escuchar</button><button id="karaoke">Karaoke · con letra</button></div>
+    <div id="player"></div><div id="lyrics"></div>`
+  const [text,end]=oraciones[{inicio:0,maria:1,jose:2,nino:3}[key]]
+  if(key==='nino') return '<blockquote>Presenta en silencio la gracia que más necesitas.</blockquote>'+paragraphs(text)+cross
+  const [note,...rest]=end.split('\n\n')
+  return (key==='inicio'?cross:'')+paragraphs(text)+'<blockquote><small>'+note+'</small>'+
+    paragraphs(rest.join(' ').replaceAll('Amén. ','Amén.\n\n'))+'</blockquote>'
 }
-function render(initial=false){
-  const match=location.hash.match(/^#dia-([1-9])-paso-([1-7])$/)
-  day=match?+match[1]:today
-  step=match?+match[2]:1
+function showSong(index,mode){
+  song=index
+  karaoke=mode
+  const {name,video,karaoke:alternate,verses,chorus,startChorus}=songs[song]
+  const id=karaoke?alternate:video
+  $('songName').textContent=name
+  Array.from($('songs').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===song))
+  $('normal').setAttribute('aria-pressed',!karaoke)
+  $('karaoke').setAttribute('aria-pressed',karaoke)
+  $('player').innerHTML=navigator.onLine?
+    `<iframe title="${name}${karaoke?' con letra':''}" src="https://www.youtube-nocookie.com/embed/${id}?playsinline=1" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+     <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">Abrir en YouTube ↗</a>`:
+    '<small>Sin conexión. Los videos necesitan internet.</small>'
+  const refrain=chorus?`<blockquote><small>Coro</small><p>${chorus}</p></blockquote>`:''
+  $('lyrics').innerHTML=verses?
+    '<small>Versión para cantar en familia. La grabación puede variar. En karaoke, sigue la letra del video.</small>'+
+    (startChorus?refrain:'')+verses.map((v,i)=>`<small>Estrofa ${i+1}</small><p>${v}</p>${refrain}`).join(''):
+    '<small>La letra está en el video de karaoke de Pistas Music. Necesitas conexión para verla.</small>'
+  if(!verses&&!karaoke){
+    const button=document.createElement('button')
+    button.textContent='Ver video con letra'
+    button.onclick=()=>$('karaoke').click()
+    $('lyrics').append(button)
+  }
+  save()
+}
+function render(initial=false,mark=null){
+  const target=route(location.hash) || {day:today,step:0}
+  day=target.day
+  step=target.step
+  const [key,label]=steps[step]
+  $('sing').hidden=step===6
+  $('resume').hidden=true
   $('toggle').setAttribute('aria-expanded','false')
   $('days').innerHTML=lecturas.dias.map((_,i)=>`<button aria-current="${day===i+1?'date':'false'}">Día ${i+1}<span>${16+i} dic</span></button>`).join('')
-  Array.from($('days').children).forEach((b,i)=>b.onclick=()=>go(i+1,step===2?2:1))
-  $('steps').innerHTML=steps.map((name,i)=>`<button aria-current="${step===i+1?'step':'false'}"><span>${i+1}</span>${name}</button>`).join('')
-  Array.from($('steps').children).forEach((b,i)=>b.onclick=()=>go(day,i+1))
-  $('progress').textContent='Día '+day+'  ·  Paso '+step+' de 7'
-  $('title').textContent=step===2?lecturas.dias[day-1].titulo:steps[step-1]
-  $('content').innerHTML=reading()
-  if(step===7){
-    Array.from($('songs').children).forEach((b,i)=>b.onclick=()=>showSong(i))
-    showSong(0)
+  Array.from($('days').children).forEach((b,i)=>b.onclick=()=>go(i+1,key==='consideracion'?step:0))
+  $('steps').innerHTML=steps.map(([,name],i)=>`<button aria-current="${step===i?'step':'false'}"><span>${i+1}</span>${name}</button>`).join('')
+  Array.from($('steps').children).forEach((b,i)=>b.onclick=()=>go(day,i,i===6&&step!==6?position():null))
+  $('progress').textContent='Día '+day+'  ·  Paso '+(step+1)+' de 7'
+  $('title').textContent=key==='consideracion'?lecturas.dias[day-1].titulo:label
+  $('share').href='https://wa.me/?text='+encodeURIComponent(`Te invito a rezar la Novena de Navidad · Día ${day}, ${day+15} de diciembre. `+new URL(link(day,0),location.href))
+  $('content').innerHTML=reading(key)
+  if(key==='villancicos'){
+    if($('back')) $('back').onclick=()=>restore(history.state.back)
+    Array.from($('songs').children).forEach((b,i)=>b.onclick=()=>showSong(i,karaoke))
+    $('normal').onclick=()=>showSong(song,false)
+    $('karaoke').onclick=()=>showSong(song,true)
+    showSong(Number.isInteger(mark?.song)&&songs[mark.song]?mark.song:0,!!mark?.karaoke)
   }
-  $('actions').innerHTML=(step>1?'<button id="prev"><i style="--i:url(assets/arrow-left.svg)"></i>Anterior</button>':'')+
-    `<button id="next">${step<7?'Siguiente paso':day<9?'Ir al día '+(day+1):'Volver al inicio'}<i style="--i:url(assets/arrow-right.svg)"></i></button>`
+  $('actions').innerHTML=(step>0?'<button id="prev"><i style="--i:url(assets/arrow-left.svg)"></i>Anterior</button>':'')+
+    `<button id="next">${step<6?'Siguiente paso':day<9?'Ir al día '+(day+1):'Volver al inicio'}<i style="--i:url(assets/arrow-right.svg)"></i></button>`
   if($('prev')) $('prev').onclick=()=>go(day,step-1)
-  $('next').onclick=()=>step<7?go(day,step+1):go(day%9+1,1)
+  $('next').onclick=()=>step<6?go(day,step+1):go(day%9+1,0)
   const active=$('days').children[day-1]
   $('days').scrollLeft=active.offsetLeft-($('days').clientWidth-active.offsetWidth)/2
-  if(!initial){
+  if(initial&&!location.hash) offerResume()
+  else {
     $('title').focus({preventScroll:true})
-    $('days').scrollIntoView({block:'start'})
+    if(mark) {
+      scrollTo(0,mark.y)
+      if(initial) document.fonts.ready.then(()=>scrollTo(0,mark.y))
+    }
+    else (document.body.classList.contains('focus')?$('reader'):$('days')).scrollIntoView()
+    save()
   }
 }
+history.scrollRestoration='manual'
 window.onpopstate=()=>render()
-render(true)
+let saved
+try{saved=JSON.parse(setting('lectura'))}catch{}
+const reload=performance.getEntriesByType('navigation')[0]?.type==='reload'
+render(true,reload && saved?.hash===location.hash?saved:null)
+
+function focusMode(on){
+  const offset=$('reader').getBoundingClientRect().top
+  document.body.classList.toggle('focus',on)
+  $('full').setAttribute('aria-pressed',on)
+  $('full').title=on?'Salir de pantalla completa':'Pantalla completa'
+  scrollBy(0,$('reader').getBoundingClientRect().top-Math.min(offset,0))
+}
+$('full').onclick=async()=>{
+  const on=!document.body.classList.contains('focus')
+  focusMode(on)
+  try{
+    if(on) await document.documentElement.requestFullscreen?.()
+    else if(document.fullscreenElement) await document.exitFullscreen()
+  }catch{ /* El modo de lectura también funciona sin pantalla completa nativa. */ }
+}
+document.addEventListener('fullscreenchange',()=>{
+  if(!document.fullscreenElement) focusMode(false)
+})
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.body.classList.contains('focus')) focusMode(false)
+})
+
+let wake, keepAwake=false
+async function updateWake(){
+  if(!keepAwake || document.hidden || wake) return
+  try{
+    wake=await navigator.wakeLock.request('screen')
+    wake.addEventListener('release',()=>{
+      wake=null
+      $('awake').setAttribute('aria-pressed',false)
+      if(keepAwake) $('notice').textContent='La pantalla puede apagarse.'
+    },{once:true})
+    $('awake').setAttribute('aria-pressed',true)
+    $('notice').textContent='Pantalla encendida durante la lectura.'
+  }catch{
+    keepAwake=false
+    $('notice').textContent='El dispositivo no permite mantener la pantalla encendida.'
+  }
+}
+$('awake').onclick=async()=>{
+  if(wake){
+    keepAwake=false
+    await wake.release()
+    $('notice').textContent=''
+  }else{
+    keepAwake=true
+    await updateWake()
+  }
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden) save()
+  else updateWake()
+})
+let ready=false
+function connection(){
+  $('connection').textContent=!navigator.onLine?'Sin conexión · Videos no disponibles':ready?'Lecturas disponibles sin conexión':''
+}
+function networkChange(){
+  connection()
+  if(step===6) showSong(song,karaoke)
+}
+window.addEventListener('online',networkChange)
+window.addEventListener('offline',networkChange)
+connection()
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
+    ready=true
+    connection()
+  }).catch(()=>{ $('connection').textContent='No se pudieron guardar las lecturas sin conexión.' })
+}

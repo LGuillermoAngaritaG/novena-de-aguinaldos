@@ -7,6 +7,7 @@
 <meta name="description" content="Reza en familia la Novena de Aguinaldos colombiana del 16 al 24 de diciembre. Oraciones, consideraciones, gozos y villancicos.">
 <link rel="stylesheet" href="estilos.css">
 <script defer src="lecturas.js"></script>
+<script defer src="canciones.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -27,6 +28,7 @@
 </header>
 <main class="wrap">
 <nav id="days" aria-label="Días de la novena"></nav>
+<div id="resume" hidden><button id="continue"></button><button id="dismiss" aria-label="Descartar lectura guardada">×</button></div>
 <div class="layout">
 <aside>
 <button id="toggle" aria-expanded="false"><i style="--i:url(assets/list-ordered.svg)"></i>Pasos de la novena<i style="--i:url(assets/chevron-down.svg)"></i></button>
@@ -36,26 +38,36 @@
 <article id="reader">
 <div class="tools">
 <strong id="progress"></strong>
-<div class="size"><button id="less" aria-label="Disminuir letra">A−</button><button id="more" aria-label="Aumentar letra">A+</button></div>
-</div>
+<div class="controls">
+<button id="sing" title="Villancicos" aria-label="Ir a villancicos"><i style="--i:url(assets/music-2.svg)"></i></button>
+<a id="share" target="_blank" rel="noopener" aria-label="Compartir este día por WhatsApp" title="Compartir este día por WhatsApp"><i style="--i:url(assets/share-2.svg)"></i></a>
+<button id="awake" aria-label="Mantener pantalla encendida" title="Mantener pantalla encendida" aria-pressed="false"><i style="--i:url(assets/sun-medium.svg)"></i></button>
+<button id="full" title="Pantalla completa" aria-label="Pantalla completa" aria-pressed="false"><i></i></button>
+<div class="size"><button id="less" aria-label="A− Disminuir letra">A−</button><button id="more" aria-label="A+ Aumentar letra">A+</button></div>
+</div></div>
+<div id="notice" role="status"></div>
 <h2 id="title" tabindex="-1"></h2>
 <div class="rule">✦</div>
 <div id="content"></div>
 <div id="actions"></div>
 </article>
 </div>
-<footer>Mi Novena · <a href="https://github.com/LGuillermoAngaritaG/novena-de-aguinaldos">Código abierto en GitHub</a></footer>
+<footer><span id="connection" role="status"></span>Mi Novena · <a href="https://github.com/LGuillermoAngaritaG/novena-de-aguinaldos">Código abierto en GitHub</a></footer>
 </main>
 <dialog><button aria-label="Cerrar" id="close"><i style="--i:url(assets/x.svg)"></i></button>
 <h2>Cómo rezar la novena</h2>
 <p>Del 16 al 24 de diciembre, reúnanse en familia o con amigos. Pueden encender una vela, compartir sus intenciones y turnarse para leer.</p>
 <ol>
-<li>Elijan la fecha y comiencen con la oración para todos los días.</li>
-<li>Lean la consideración de esa noche. Es la única lectura que cambia cada día.</li>
-<li>Recen las oraciones a la Virgen María, a San José y al Niño Jesús. Al final de cada una encontrarán las indicaciones para continuar.</li>
-<li>En los gozos, una persona lee cada estrofa y todos responden con el estribillo.</li>
-<li>Den gracias y canten juntos un villancico.</li>
+<li>Hagan la señal de la cruz y recen la oración para todos los días.</li>
+<li>Recen la oración a la Virgen María.</li>
+<li>Recen la oración a San José.</li>
+<li>Lean la consideración del día y compartan una reflexión.</li>
+<li>Canten los gozos. Una persona lee las estrofas y todos responden.</li>
+<li>Presenten sus peticiones, recen al Niño Jesús y hagan la señal de la cruz.</li>
+<li>Si lo desean, canten un villancico. También pueden cantar al comienzo o durante la consideración.</li>
 </ol>
-<p>Usa A− y A+ para ajustar la letra. Puedes volver a cualquier lectura desde «Pasos de la novena».</p>
+<p>Seguimos el <a href="https://www.cec.org.co/node/16379" target="_blank" rel="noopener">orden de la Conferencia Episcopal de Colombia</a>. Las lecturas proceden de la novena familiar de 2026.</p>
+<p>Usa A− y A+ para ajustar la letra. El botón de compartir abre WhatsApp con el enlace del día. Toca el sol para mantener la pantalla encendida y las cuatro esquinas para leer a pantalla completa.</p>
+<p>Este navegador recuerda el último paso. Cuando veas «Lecturas disponibles sin conexión», podrás volver sin internet. Los videos y WhatsApp requieren conexión.</p>
 </dialog>
 </body></html>

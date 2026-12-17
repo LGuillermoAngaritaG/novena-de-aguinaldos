@@ -11,7 +11,7 @@ button:hover:not(:disabled){background:var(--tint);color:var(--accent)}
 :focus-visible{outline:3px solid #da9737;outline-offset:2px}
 i{display:block;width:19px;height:19px;background:currentColor;mask:var(--i) center/contain no-repeat;flex:none}
 .wrap{width:min(1110px,92%);margin:auto}
-header{height:clamp(336px,23.33vw,440px);background:#102947 url(assets/noche.webp) center bottom/cover;color:#fff9e9}
+header{background-repeat:no-repeat;height:clamp(336px,23.33vw,440px);background:#102947 url(assets/noche.webp) center bottom/cover;color:#fff9e9}
 .bar{height:76px;gap:30px;border-bottom:1px solid #ffffff26}
 .logo{text-decoration:none;font:600 24px Lora,Georgia,serif;margin-right:auto}
 .logo i{width:29px;height:29px;color:#ffda88}
@@ -83,7 +83,7 @@ header{background-position:57% bottom}
 }
 @media(max-width:700px){
 .wrap{width:94%}
-header{height:310px;background-size:auto 284px;background-position:78% bottom;background-color:#0e2948;background-image:linear-gradient(#0d2847 9%,transparent 40%),url(assets/noche.webp)}
+header{height:310px;background-size:100% 100%,auto 233px;background-position:center,calc(50% - 106px) bottom;background-color:#0e2948;background-image:linear-gradient(#0d2847 25%,transparent 54%),url(assets/noche.webp)}
 .bar{height:60px;gap:10px;padding:0 4px}
 .bar button{font-size:13px;padding:0;gap:4px}
 .bar button:not(#theme) i{display:none}
@@ -96,21 +96,48 @@ header{height:310px;background-size:auto 284px;background-position:78% bottom;ba
 h1{font-size:clamp(29px,8.6vw,44px);margin:4px 0 9px}
 .date{font-size:14px}
 #days{padding:6px;gap:2px;margin-top:-30px;border-radius:15px;scrollbar-width:none}
-#days button{height:56px;font-size:16px;flex-basis:19%}
+#days button{height:56px;font-size:16px;flex-basis:17.8%}
 #days span{font-size:13px}
 article{padding:18px 5%;border-radius:16px}
 .tools strong{font-size:11px;letter-spacing:.1em}
 .size button{width:42px}
-article h2{font-size:28px}
+article h2{font-size:clamp(23px,6.45vw,30px)}
 #content{line-height:1.62}
 #actions button{font-size:14px}
 #next{padding:11px}
 blockquote{padding:.6em}
 }
 @media(max-width:370px){.logo i{display:none}.bar{gap:7px}.bar button{font-size:12px}}
-header{background-repeat:no-repeat}
-@media(max-width:700px){
- header{background-size:100% 100%,auto 233px;background-position:center,calc(50% - 106px) bottom;background-image:linear-gradient(#0d2847 25%,transparent 54%),url(assets/noche.webp)}
- article h2{font-size:clamp(23px,6.45vw,30px)}
- #days button{flex-basis:17.8%}
+[hidden]{display:none!important}
+.controls,#modes,#resume{display:flex;align-items:center;gap:6px}
+.tools{flex-wrap:wrap}
+.controls{color:var(--ink);flex-wrap:wrap}
+.controls>button,#share,#dismiss{display:grid;place-items:center;width:40px;min-height:40px;border-radius:12px}
+#share:hover,.controls [aria-pressed=true],#modes [aria-pressed=true],#resume,#back,#lyrics button{background:var(--tint);color:var(--accent)}
+#full i{--i:url(assets/maximize.svg)}
+.focus #full i{--i:url(assets/minimize.svg)}
+#resume{margin-top:16px;justify-content:space-between;border-radius:14px;padding:4px 10px}
+#continue{text-align:left;padding:4px 10px}
+#dismiss{font-size:24px;flex:none}
+#notice,#connection{display:block;font:500 14px DM;color:var(--accent)}
+#notice:not(:empty){margin-top:10px}
+#connection:not(:empty){margin-bottom:10px}
+#back,#lyrics button,#modes button{font:600 16px DM;padding:8px 12px;border:1px solid var(--border)}
+#back,#player{margin-bottom:18px}
+#modes{flex-wrap:wrap}
+#player small{margin-top:16px}
+#lyrics>small:first-child{font:500 16px/1.5 DM;color:var(--muted)}
+#content small{color:var(--accent);margin-bottom:.45em}
+blockquote{white-space:pre-line}
+.focus header,.focus aside,.focus #days,.focus footer,.focus #resume{display:none}
+.focus .layout{display:block;margin:0 auto;max-width:820px}
+.focus article{min-height:100vh;padding-top:0}
+.tools{position:sticky;top:0;padding:8px 0;z-index:2;background:var(--paper)}
+@media(max-width:540px){
+ .tools{gap:5px}
+ .controls{width:100%;justify-content:space-between;gap:2px}
+ .size{margin-left:auto}
+ #actions{flex-wrap:wrap}
+ .focus .tools strong{display:none}
+ .controls>button,#share{width:36px}
 }

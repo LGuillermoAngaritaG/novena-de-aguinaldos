@@ -47,7 +47,7 @@ const lecturas = {
       "Rezar tres veces el Avemaría.\n\nDios te salve, María, llena eres de gracia; el Señor es contigo.\n\nBendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\n\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte.\n\nAmén."
     ],
     [
-      "¡Oh santísimo José, esposo de María y padre adoptivo de Jesús!\n\nInfinitas gracias doy a Dios porque os escogió para tan soberanos misterios y os adornó con todos los dones proporcionados a tan excelente grandeza.\n\nOs ruego, por el amor que tuvisteis al Divino Niño, que me abracéis en fervorosos deseos de verle y recibirle sacramentalmente, mientras en su divina esencia le veo y le gozo en el cielo.\n\nAmén.",
+      "¡Oh santísimo José, esposo de María y padre adoptivo de Jesús!\n\nInfinitas gracias doy a Dios porque os escogió para tan soberanos misterios y os adornó con todos los dones proporcionados a tan excelente grandeza.\n\nOs ruego, por el amor que tuvisteis al Divino Niño, que me abraséis en fervorosos deseos de verle y recibirle sacramentalmente, mientras en su divina esencia le veo y le gozo en el cielo.\n\nAmén.",
       "Rezar un Padrenuestro, un Avemaría y un Gloria.\n\nPadre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo.\n\nDanos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal.\n\nAmén.\n\nDios te salve, María, llena eres de gracia; el Señor es contigo.\n\nBendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\n\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte.\n\nAmén.\n\nGloria al Padre, y al Hijo, y al Espíritu Santo.\n\nComo era en el principio, ahora y siempre, por los siglos de los siglos.\n\nAmén."
     ],
     [
@@ -63,7 +63,7 @@ const lecturas = {
     "¡Espejo sin mancha, Santo de los santos,\nsin igual imagen del Dios soberano!\n¡Borra nuestras culpas, salva al desterrado\ny, en forma de Niño, da al mísero amparo!",
     "¡Rey de las naciones, Emmanuel preclaro,\nde Israel anhelo, pastor del rebaño!\n¡Niño que apacientas con suave cayado\nya la oveja arisca, ya el cordero manso!",
     "¡Ábranse los cielos y llueva de lo alto\nbienhechor rocío como riego santo!\n¡Ven, hermoso Niño; ven, Dios humanado!\n¡Luce, hermosa estrella! ¡Brota, flor del campo!",
-    "¡Ven, que ya María previene sus brazos,\ndo su Niño vean en tiempo cercano!\n¡Ven, que ya José, con anhelo sacro,\nse dispone a hacerse de tu amor sagrario!",
+    "¡Ven, que ya María previene sus brazos,\ndo su Niño vea en tiempo cercano!\n¡Ven, que ya José, con anhelo sacro,\nse dispone a hacerse de tu amor sagrario!",
     "¡Del débil auxilio, del doliente amparo,\nconsuelo del triste, luz del desterrado!\n¡Vida de mi vida, mi dueño adorado,\nmi constante amigo, mi divino hermano!",
     "¡Ven ante mis ojos, de ti enamorados!\n¡Bese ya tus plantas, bese ya tus manos!\nProsternado en tierra te tiendo los brazos,\ny aun más que mis frases te dice mi llanto.",
     "¡Ven, Salvador nuestro, por quien suspiramos!\n¡Ven a nuestras almas! ¡Ven, no tardes tanto!"
