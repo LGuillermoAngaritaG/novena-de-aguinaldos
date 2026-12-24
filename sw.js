@@ -1,5 +1,5 @@
 const prefix='mi-novena-'+self.registration.scope+'-'
-const version=prefix+'6'
+const version=prefix+'10'
 const files=[
   "./",
   "index.html",
@@ -21,6 +21,14 @@ const files=[
   "assets/moon.svg",
   "assets/music-2.svg",
   "assets/noche.webp",
+  "assets/paso-consideracion.webp",
+  "assets/paso-gozos.webp",
+  "assets/paso-inicio.webp",
+  "assets/paso-jose.webp",
+  "assets/paso-maria.webp",
+  "assets/paso-nino.webp",
+  "assets/paso-villancicos.webp",
+  "assets/pesebre.webp",
   "assets/share-2.svg",
   "assets/sun-medium.svg",
   "assets/sun.svg",

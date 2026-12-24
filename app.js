@@ -1,12 +1,12 @@
-// Versión del sitio, que sw.js comprueba al guardar: ?v=6
+// Versión del sitio, que sw.js comprueba al guardar: ?v=10
 const $ = id => document.getElementById(id)
 const steps = [
   ['inicio','Oración para todos los días'],
-  ['maria','Oración a la Virgen María'],
-  ['jose','Oración a San José'],
   ['consideracion','Consideración del día'],
-  ['gozos','Gozos navideños'],
+  ['jose','Oración a San José'],
+  ['maria','Oración a la Virgen María'],
   ['nino','Oración al Niño Jesús'],
+  ['gozos','Gozos navideños'],
   ['villancicos','Villancicos']
 ]
 const oldSteps = ['inicio','consideracion','maria','jose','nino','gozos','villancicos']
@@ -117,7 +117,8 @@ function offerResume(){
   const target=route(mark&&mark.hash)
   if(!target) return
   if(target.day===today() && target.step===0) return mark.y&&goTo(mark)
-  if(target.day<today() && target.step>=5) return
+  // Tras la oración al Niño Jesús la novena de ese día ya se rezó.
+  if(target.day<today() && target.step>=4) return
   offer('Continuar · Día '+target.day+' · '+steps[target.step][1],()=>restore(mark))
   unanswered=true
 }
@@ -139,9 +140,10 @@ function goTo(mark){
 }
 
 const paragraphs=t=>t.replace(/\n\nAmén\./g, ' Amén.').split('\n\n').map(p=>`<p>${p}</p>`).join('')
+const offering='<blockquote><small>Todos · Intención</small>Antes de empezar, cada persona dice en voz alta por quién o por qué ofrece la novena de hoy.</blockquote>'
 const cross='<blockquote><small>Todos · Señal de la cruz</small>En el nombre del Padre, del Hijo y del Espíritu Santo. Amén.</blockquote>'
 function reading(key){
-  const {dias,oraciones,gozos}=lecturas
+  const {dias,oraciones,cierre,gozos}=lecturas
   if(key==='consideracion') return paragraphs(dias[day-1].texto)+'<small>Guarden un momento de silencio y compartan su reflexión.</small>'
   if(key==='gozos'){
     const response='<blockquote><small>Todos · Estribillo</small>Dulce Jesús mío, mi Niño adorado,\n¡ven a nuestras almas! ¡Ven, no tardes tanto!</blockquote>'
@@ -149,41 +151,54 @@ function reading(key){
   }
   if(key==='villancicos') return `
     ${history.state&&history.state.back?'<button id="back">← Volver a la lectura</button>':''}
-    <div id="songs">${songs.map(({name})=>`<button>${name}</button>`).join('')}</div>
-    <h3 id="songName" aria-live="polite"></h3>
+    <button id="choose" aria-controls="songs"><i style="--i:url(assets/music-2.svg)"></i>${songs.length} villancicos · ${songs.filter(s=>s.verses).length} con letra<i style="--i:url(assets/chevron-down.svg)"></i></button>
+    <div id="songs">${songs.map(({name,link})=>`<button>${name}${link?'<span>Sin letra · enlace externo</span>':''}</button>`).join('')}</div>
+    <h3 id="songName" tabindex="-1"></h3>
     <div id="modes"><button id="normal">Escuchar</button><button id="karaoke">Karaoke · con letra</button></div>
-    <div id="player"></div><div id="lyrics"></div>`
-  const [text,end]=oraciones[{inicio:0,maria:1,jose:2,nino:3}[key]]
-  if(key==='nino') return '<blockquote>Presenta en silencio la gracia que más necesitas.</blockquote>'+paragraphs(text)+cross
+    <div id="player"></div><div id="lyrics"></div>
+    <div id="another"><button id="other">Elegir otro</button><button id="following"></button></div>`
+  // Solo la oración a la Virgen María trae su propio cierre.
+  const [text,end=cierre]=oraciones[{inicio:0,maria:1,jose:2,nino:3}[key]]
   const [note,...rest]=end.split('\n\n')
-  return (key==='inicio'?cross:'')+paragraphs(text)+'<blockquote><small>'+note+'</small>'+
-    paragraphs(rest.join(' ').replace(/Amén\. /g,'Amén.\n\n'))+'</blockquote>'
+  return (key==='inicio'?offering+cross:key==='nino'?'<blockquote>Presenta en silencio la gracia que más necesitas.</blockquote>':'')+
+    paragraphs(text)+'<blockquote><small>'+note+'</small>'+
+    paragraphs(rest.join(' ').replace(/Amén\. /g,'Amén.\n\n'))+'</blockquote>'+(key==='nino'?cross:'')
 }
 function showSong(index,mode){
   song=index
   karaoke=mode
-  const {name,video,karaoke:alternate,verses,chorus,startChorus}=songs[song]
+  const {name,source,link,video,karaoke:alternate,verses=[],chorus,startChorus}=songs[song]
   const id=karaoke?alternate:video
   $('songName').textContent=name
   Array.from($('songs').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===song))
   $('normal').setAttribute('aria-pressed',!karaoke)
   $('karaoke').setAttribute('aria-pressed',karaoke)
-  $('player').innerHTML=navigator.onLine?
+  $('following').textContent='Siguiente: '+songs[(song+1)%songs.length].name
+  $('modes').hidden=$('player').hidden=!video
+  $('player').innerHTML=!video?'':navigator.onLine?
     `<iframe title="${name}${karaoke?' con letra':''}" src="https://www.youtube-nocookie.com/embed/${id}?playsinline=1" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
      <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">Abrir en YouTube ↗</a>`:
     '<small>Sin conexión. Los videos necesitan internet.</small>'
   const refrain=chorus?`<blockquote><small>Coro</small><p>${chorus}</p></blockquote>`:''
-  $('lyrics').innerHTML=verses?
-    '<small>Versión para cantar en familia. La grabación puede variar. En karaoke, sigue la letra del video.</small>'+
-    (startChorus?refrain:'')+verses.map((v,i)=>`<small>Estrofa ${i+1}</small><p>${v}</p>${refrain}`).join(''):
-    '<small>La letra está en el video de karaoke de Pistas Music. Necesitas conexión para verla.</small>'
-  if(!verses&&!karaoke){
-    const button=document.createElement('button')
-    button.textContent='Ver video con letra'
-    button.onclick=()=>$('karaoke').click()
-    $('lyrics').append(button)
-  }
+  $('lyrics').innerHTML=(video?'<small class="note">Versión para cantar en familia. La grabación puede variar. En karaoke, sigue la letra del video.</small>':'')+
+    (link?`<p>Para cantar en familia, de memoria.</p><a target="_blank" rel="noopener noreferrer" href="${link}">Abrir en YouTube ↗</a><small class="note">Es un sitio externo: se abre en otra pestaña y necesita internet.</small>`:'')+
+    (startChorus?refrain:'')+verses.map((v,i)=>`<small>Estrofa ${i+1}</small><p>${v}</p>${refrain}`).join('')+
+    `<small class="note">Letra: ${source}</small>`
   save()
+}
+function showList(open){
+  $('choose').setAttribute('aria-expanded',open)
+  $('songs').hidden=!open
+}
+// Lleva lo elegido justo debajo de la barra, para que todos lean desde el comienzo.
+function below(element){
+  scrollTo(0,scrollY+element.getBoundingClientRect().top-document.querySelector('.tools').offsetHeight-8)
+  element.focus({preventScroll:true})
+}
+function chooseSong(index){
+  showList(false)
+  showSong(index,karaoke)
+  below($('songName'))
 }
 function render(initial=false,mark=null){
   const target=route(location.hash) || {day:today(),step:0}
@@ -195,16 +210,22 @@ function render(initial=false,mark=null){
   unanswered=false
   $('toggle').setAttribute('aria-expanded','false')
   $('days').innerHTML=lecturas.dias.map((_,i)=>`<button aria-current="${day===i+1?'date':'false'}">Día ${i+1}<span>${16+i} dic</span></button>`).join('')
-  Array.from($('days').children).forEach((b,i)=>b.onclick=()=>go(i+1,key==='consideracion'?step:0))
+  Array.from($('days').children).forEach((b,i)=>b.onclick=()=>go(i+1,0))
   $('steps').innerHTML=steps.map(([,name],i)=>`<button aria-current="${step===i?'step':'false'}"><span>${i+1}</span>${name}</button>`).join('')
   Array.from($('steps').children).forEach((b,i)=>b.onclick=()=>go(day,i,i===6&&step!==6?position():null))
   $('progress').textContent='Día '+day+'  ·  Paso '+(step+1)+' de 7'
-  $('title').textContent=key==='consideracion'?lecturas.dias[day-1].titulo:label
+  $('title').innerHTML=key==='consideracion'?'<small>Lectura · Consideración del día</small> '+lecturas.dias[day-1].titulo:label
   $('share').href='https://wa.me/?text='+encodeURIComponent(`Te invito a rezar la Novena de Navidad · Día ${day}, ${day+15} de diciembre. `+new URL(link(day,0),location.href))
   $('content').innerHTML=reading(key)
+  // Una sola de las dos se ve: junto a los pasos si hay espacio, o después de la lectura.
+  $('side').src=$('scene').src='assets/paso-'+key+'.webp'
   if(key==='villancicos'){
     if($('back')) $('back').onclick=()=>restore(history.state.back)
-    Array.from($('songs').children).forEach((b,i)=>b.onclick=()=>showSong(i,karaoke))
+    Array.from($('songs').children).forEach((b,i)=>b.onclick=()=>chooseSong(i))
+    $('choose').onclick=()=>showList($('songs').hidden)
+    $('other').onclick=()=>{ showList(true); below($('choose')) }
+    $('following').onclick=()=>chooseSong((song+1)%songs.length)
+    showList(!mark)
     $('normal').onclick=()=>showSong(song,false)
     $('karaoke').onclick=()=>showSong(song,true)
     showSong(mark&&songs[mark.song]?mark.song:0,!!mark&&!!mark.karaoke)
@@ -212,7 +233,7 @@ function render(initial=false,mark=null){
   $('actions').innerHTML=(step>0?'<button id="prev"><i style="--i:url(assets/arrow-left.svg)"></i>Anterior</button>':'')+
     `<button id="next">${step<6?'Siguiente paso':day<9?'Ir al día '+(day+1):'Volver al inicio'}<i style="--i:url(assets/arrow-right.svg)"></i></button>`
   if($('prev')) $('prev').onclick=()=>go(day,step-1)
-  $('next').onclick=()=>step<6?go(day,step+1):go(day%9+1,0)
+  $('next').onclick=()=>step<6?go(day,step+1):go(Math.min(day+1,9),0)
   const active=$('days').children[day-1]
   $('days').scrollLeft=active.offsetLeft-($('days').clientWidth-active.offsetWidth)/2
   if(initial&&!location.hash) offerResume()
@@ -299,7 +320,7 @@ function connection(){
 function networkChange(){
   connection()
   // Un corte breve no debe reiniciar el video que ya está sonando.
-  if(step===6 && navigator.onLine && !$('player').querySelector('iframe')) showSong(song,karaoke)
+  if(step===6 && songs[song].video && navigator.onLine && !$('player').querySelector('iframe')) showSong(song,karaoke)
 }
 window.addEventListener('online',networkChange)
 window.addEventListener('offline',networkChange)

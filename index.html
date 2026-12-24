@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novena de Navidad · Mi Novena</title>
 <meta name="description" content="Reza en familia la Novena de Aguinaldos colombiana del 16 al 24 de diciembre. Oraciones, consideraciones, gozos y villancicos.">
-<link rel="stylesheet" href="estilos.css?v=6">
-<script defer src="lecturas.js?v=6"></script>
-<script defer src="canciones.js?v=6"></script>
-<script defer src="app.js?v=6"></script>
+<link rel="stylesheet" href="estilos.css?v=10">
+<script defer src="lecturas.js?v=10"></script>
+<script defer src="canciones.js?v=10"></script>
+<script defer src="app.js?v=10"></script>
 </head>
 <body>
 <script>
@@ -32,6 +32,7 @@ try{
 <div class="date"><i style="--i:url(assets/calendar-days.svg)"></i>Del 16 al 24 de diciembre</div>
 </div>
 </div>
+<img id="manger" src="assets/pesebre.webp" alt="">
 </header>
 <main class="wrap">
 <nav id="days" aria-label="Días de la novena"></nav>
@@ -41,6 +42,7 @@ try{
 <button id="toggle" aria-expanded="false"><i style="--i:url(assets/list-ordered.svg)"></i>Pasos de la novena<i style="--i:url(assets/chevron-down.svg)"></i></button>
 <h2>Pasos de la novena</h2>
 <nav id="steps" aria-label="Pasos"></nav>
+<img id="side" loading="lazy" alt="">
 </aside>
 <article id="reader">
 <div class="tools">
@@ -57,23 +59,25 @@ try{
 <div class="rule">✦</div>
 <div id="content"></div>
 <div id="actions"></div>
+<img id="scene" loading="lazy" alt="">
 </article>
 </div>
 <footer><span id="connection" role="status"></span>Mi Novena · <a href="https://github.com/LGuillermoAngaritaG/novena-de-aguinaldos">Código abierto en GitHub</a></footer>
 </main>
 <dialog><button aria-label="Cerrar" id="close"><i style="--i:url(assets/x.svg)"></i></button>
 <h2>Cómo rezar la novena</h2>
-<p>Del 16 al 24 de diciembre, reúnanse en familia o con amigos. Pueden encender una vela, compartir sus intenciones y turnarse para leer.</p>
+<p>Del 16 al 24 de diciembre, reúnanse en familia o con amigos. Pueden encender una vela y turnarse para leer.</p>
 <ol>
-<li>Hagan la señal de la cruz y recen la oración para todos los días.</li>
-<li>Recen la oración a la Virgen María.</li>
+<li>Cada persona dice en voz alta por quién o por qué ofrece la novena de hoy. Hagan la señal de la cruz y recen la oración para todos los días.</li>
+<li>Lean la consideración del día y compartan una reflexión. Es una lectura, no una oración.</li>
 <li>Recen la oración a San José.</li>
-<li>Lean la consideración del día y compartan una reflexión.</li>
+<li>Recen la oración a la Virgen María y tres Avemarías.</li>
+<li>Presenten en silencio sus peticiones, recen la oración al Niño Jesús y hagan la señal de la cruz.</li>
 <li>Canten los gozos. Una persona lee las estrofas y todos responden.</li>
-<li>Presenten sus peticiones, recen al Niño Jesús y hagan la señal de la cruz.</li>
-<li>Si lo desean, canten un villancico. También pueden cantar al comienzo o durante la consideración.</li>
+<li>Si lo desean, canten uno o varios villancicos. Hay 25: 23 traen la letra completa para leer entre todos, «Noche de paz» trae la primera estrofa y «Mi burrito sabanero» trae un enlace externo.</li>
 </ol>
-<p>Seguimos el <a href="https://www.cec.org.co/node/16379" target="_blank" rel="noopener">orden de la Conferencia Episcopal de Colombia</a>. Las lecturas proceden de la novena familiar de 2026.</p>
+<p>Las oraciones de los pasos 1, 3 y 5 terminan con un Padrenuestro, un Avemaría y un Gloria.</p>
+<p>Este es el orden de nuestra familia y puede variar en otras novenas. Las lecturas proceden de la novena familiar de 2026.</p>
 <p>Usa A− y A+ para ajustar la letra. El botón de compartir abre WhatsApp con el enlace del día. La pantalla queda encendida mientras leen; toca el sol si prefieres que se apague. Las cuatro esquinas sirven para leer a pantalla completa.</p>
 <p>Este navegador recuerda el último paso. Cuando veas «Lecturas disponibles sin conexión», podrás volver sin internet. Los videos y WhatsApp requieren conexión.</p>
 </dialog>
