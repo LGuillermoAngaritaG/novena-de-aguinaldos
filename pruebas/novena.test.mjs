@@ -150,16 +150,16 @@ const checkSongs=page=>page.evaluate(()=>{
     const expected=(startChorus?[chorus]:[]).concat(...verses.map(v=>chorus?[v,chorus]:[v]))
     const shown=Array.from($('lyrics').querySelectorAll('p')).map(p=>clean(p.textContent))
     if($('songName').textContent!==name) wrong.push('título '+name)
-    if(!source||verses.length<(name==='Noche de paz'?1:3)||JSON.stringify(shown)!==JSON.stringify(expected.map(clean))) wrong.push('letra '+name)
+    if(!source||verses.length<3||JSON.stringify(shown)!==JSON.stringify(expected.map(clean))) wrong.push('letra '+name)
     if(!clean($('lyrics').innerText).endsWith('Letra: '+source)) wrong.push('fuente '+name)
     if(!$('songs').hidden||document.querySelectorAll('#songs [aria-pressed=true]').length!==1) wrong.push('lista '+name)
   })
   const complete=songs.filter(s=>s.verses)
   return {wrong,total:complete.length,distinct:new Set(complete.map(s=>s.name+s.verses[0])).size}
 })
-test('cada villancico abre su propia letra completa',async t=>{
+test('cada villancico con letra abre la suya',async t=>{
   const page=await open(t,'#dia-9-villancicos')
-  assert.deepEqual(await checkSongs(page),{wrong:[],total:24,distinct:24})
+  assert.deepEqual(await checkSongs(page),{wrong:[],total:20,distinct:20})
   assert.deepEqual(page.errors,[])
 })
 test('los nueve días terminan en los villancicos con la lista abierta',async t=>{
@@ -209,7 +209,7 @@ test('al volver a abrir sigue el mismo villancico, también si se guardó antes 
 test('Mi burrito sabanero está en la lista, sin letra, reproductor ni pedidos a YouTube',async t=>{
   for(const viewport of [{width:390,height:844},{width:1366,height:850}]){
     const page=await open(t,'#dia-9-villancicos',{viewport})
-    assert.equal(await page.textContent('#choose'),'25 villancicos · 24 con letra')
+    assert.equal(await page.textContent('#choose'),'25 villancicos · 20 con letra')
     const asked=[]
     page.on('request',request=>request.url().startsWith(url)||asked.push(request.url()))
     await page.click('#songs button:has-text("Mi burrito sabanero")')
@@ -225,12 +225,27 @@ test('Mi burrito sabanero está en la lista, sin letra, reproductor ni pedidos a
     assert.doesNotMatch(await page.innerText('#lyrics'),/Estrofa|Coro/)
   }
 })
+test('los villancicos sin letra lo dicen en la lista y no copian ninguna',async t=>{
+  const page=await open(t,'#dia-9-villancicos')
+  const without=await page.evaluate(()=>songs.map(({name,verses},i)=>{
+    const label=$('songs').children[i].textContent
+    if(verses) return ''
+    chooseSong(i)
+    return label+' | '+$('lyrics').querySelectorAll('blockquote').length+' | '+$('player').querySelectorAll('iframe').length+' | '+/Estrofa|Coro/.test($('lyrics').textContent)
+  }).filter(Boolean))
+  assert.deepEqual(without,[
+    'TutainaSin letra · en video | 0 | 1 | false',
+    'Mi burrito sabaneroSin letra · enlace externo | 0 | 0 | false',
+    'Campana sobre campanaSin letra · en video | 0 | 1 | false',
+    'Los peces en el ríoSin letra · en video | 0 | 1 | false',
+    'Vamos, pastores, vamosSin letra | 0 | 0 | false'])
+})
 test('las letras de todos los villancicos abren sin internet',async t=>{
   const page=await open(t,'',{sw:'allow'})
   await page.waitForFunction(()=>navigator.serviceWorker.controller)
   await page.context().setOffline(true)
   await page.goto(url+'?enlace=whatsapp#dia-1-villancicos')
-  assert.deepEqual(await checkSongs(page),{wrong:[],total:24,distinct:24})
+  assert.deepEqual(await checkSongs(page),{wrong:[],total:20,distinct:20})
 })
 test('cada villancico tiene su fuente documentada',()=>{
   const names=[...readFileSync(root+'/canciones.js','utf8').matchAll(/^    name: '([^']+)'(?!,\n    link:)/gm)].map(m=>m[1])

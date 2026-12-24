@@ -1,33 +1,14 @@
 // Versiones para leer en familia. Los arreglos cantados pueden variar.
-// De dónde sale cada letra: FUENTES.md. Todos llevan la letra completa, salvo «Noche de paz», que solo trae la primera estrofa, y los que tienen «link»: su letra está protegida.
+// De dónde sale cada letra: FUENTES.md. Los que no llevan «verses» tienen la letra protegida o sin prueba suficiente de que sea de dominio público.
 const songs = [
   {
     name: 'Noche de paz', video: 'eEKd8rM0qf0', karaoke: '0d9CdW2Lr3Y',
-    source: 'primera estrofa atribuida a Federico Fliedner, impresa en 1893. Las demás no se copian: no se sabe quién las tradujo.',
-    verses: [lecturas.letra]
+    source: 'versión tradicional completa de «El himnario evangélico», Nueva York, 1893, atribuida a Federico Fliedner (1845-1901).',
+    verses: lecturas.letra.split('\n\n')
   },
   {
     name: 'Tutaina', video: '0LkaKKh1RCg', karaoke: 'TK7N4WV9Ipw',
-    source: 'tradicional, sin autor conocido.',
-    startChorus: true,
-    chorus: `Tutaina, tuturuma,
-tutaina, tuturumaina.
-Tutaina, tuturuma, turumá,
-tutaina, tuturumaina.`,
-    verses: [
-      `Los pastores de Belén
-vienen a adorar al Niño.
-La Virgen y San José
-los reciben con cariño.`,
-      `Tres Reyes vienen también
-con incienso, mirra y oro,
-a ofrecer a Dios su bien
-como el más grande tesoro.`,
-      `Vamos todos a cantar
-con amor y alegría,
-porque acaba de llegar
-de los cielos el Mesías.`
-    ]
+    source: 'autor sin confirmar. Por eso no se copia aquí.'
   },
   {
     name: 'Mi burrito sabanero',
@@ -36,107 +17,19 @@ de los cielos el Mesías.`
   },
   {
     name: 'Campana sobre campana', video: 'Is9ph9d0RDY', karaoke: 'NShMHvNObPM',
-    source: 'tradicional, sin autor conocido.',
-    chorus: `Belén, campanas de Belén,
-que los ángeles tocan,
-¿qué nuevas me traéis?`,
-    verses: [
-      `Campana sobre campana,
-y sobre campana una,
-asómate a la ventana,
-verás al Niño en la cuna.`,
-      `Recogido tu rebaño,
-¿adónde vas, pastorcillo?
-Voy a llevar al portal
-requesón, manteca y vino.`,
-      `Campana sobre campana,
-y sobre campana dos,
-asómate a la ventana,
-porque está naciendo Dios.`,
-      `Caminando a medianoche,
-¿dónde caminas, pastor?
-Le llevo al Niño que nace,
-como a Dios, mi corazón.`,
-      `Campana sobre campana,
-y sobre campana tres,
-en una cruz a esta hora
-el Niño va a padecer.`
-    ]
+    source: 'autor sin confirmar. Por eso no se copia aquí.'
   },
   {
     name: 'Los peces en el río', video: '-TfahCACWJ8', karaoke: 'U5pzX-jOpSs',
-    source: 'tradicional, sin autor conocido.',
-    chorus: `Pero mira cómo beben los peces en el río,
-pero mira cómo beben por ver a Dios nacido.
-Beben y beben y vuelven a beber,
-los peces en el río por ver a Dios nacer.`,
-    verses: [
-      `La Virgen se está peinando
-entre cortina y cortina.
-Los cabellos son de oro
-y el peine de plata fina.`,
-      `La Virgen lava pañales
-y los tiende en el romero.
-Los pajarillos cantando
-y el romero floreciendo.`,
-      `La Virgen se está lavando
-con un poquito de jabón.
-Se le han picado las manos,
-manos de mi corazón.`
-    ]
+    source: 'autor sin confirmar. Por eso no se copia aquí.'
   },
   {
     name: 'Vamos, pastores, vamos',
-    source: 'atribuida a Evaristo Ciria (1802-1875).',
-    startChorus: true,
-    chorus: `Vamos, pastores, vamos,
-vamos a Belén,
-a ver en ese Niño
-la gloria del Edén,
-a ver en ese Niño
-la gloria del Edén.`,
-    verses: [
-      `Ese precioso Niño,
-yo me muero por Él;
-sus ojitos me encantan,
-su boquita también.
-El padre lo acaricia,
-la madre mira en Él,
-y los dos, extasiados,
-contemplan aquel ser,
-contemplan aquel ser.`,
-      `Un establo es su cuna,
-su casa es un portal,
-y sobre duras pajas
-por nuestro amor está.
-Allí duerme el Niñito
-junto a una mula y un buey,
-y bien cobijadito
-con un blanco pañal,
-con un blanco pañal.`,
-      `Es tan lindo el chiquito
-que nunca podrá ser
-que su belleza copie
-el lápiz y el pincel;
-pues el eterno Padre,
-con inmenso poder,
-hizo que el Hijo fuera
-inmenso como Él,
-inmenso como Él.`,
-      `Yo, pobre pastorcillo,
-al Niño le diré,
-no la buenaventura:
-eso no puede ser.
-Le diré me perdone
-lo mucho que pequé,
-y en la mansión eterna
-un ladito me dé,
-un ladito me dé.`
-    ]
+    source: 'unas fuentes la atribuyen a Evaristo Ciria y otras a Jeremías Quintero. Por eso no se copia aquí.'
   },
   {
     name: 'A la nanita nana',
-    source: 'Juan Francisco Muñoz y Pabón, 1904.',
+    source: 'Juan Francisco Muñoz y Pabón, 1904. Versión breve que se canta hoy.',
     startChorus: true,
     chorus: `A la nanita nana,
 nanita ea, nanita ea,
@@ -179,20 +72,20 @@ tu luz bienhechora.
 ¡Gloria en las alturas
 al Hijo de Dios!
 ¡Gloria en las alturas
-y en la tierra paz!`,
+y en la tierra amor!`,
     verses: [
       `De tierra lejana
 venimos a verte,
 nos sirve de guía
 la estrella de Oriente.`,
       `Al recién nacido,
-quien es Rey de reyes,
+que es Rey de los reyes,
 oro le regalo
 para ornar sus sienes.`,
       `Como es Dios el Niño,
 le regalo incienso,
-con aroma dulce
-que sube hasta el cielo.`,
+perfume con alas
+que sube hacia el cielo.`,
       `Al Niño del cielo
 que bajó a la tierra,
 le regalo mirra

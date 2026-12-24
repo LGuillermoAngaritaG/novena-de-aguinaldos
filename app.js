@@ -1,4 +1,4 @@
-// Versión del sitio, que sw.js comprueba al guardar: ?v=10
+// Versión del sitio, que sw.js comprueba al guardar: ?v=11
 const $ = id => document.getElementById(id)
 const steps = [
   ['inicio','Oración para todos los días'],
@@ -152,7 +152,7 @@ function reading(key){
   if(key==='villancicos') return `
     ${history.state&&history.state.back?'<button id="back">← Volver a la lectura</button>':''}
     <button id="choose" aria-controls="songs"><i style="--i:url(assets/music-2.svg)"></i>${songs.length} villancicos · ${songs.filter(s=>s.verses).length} con letra<i style="--i:url(assets/chevron-down.svg)"></i></button>
-    <div id="songs">${songs.map(({name,link})=>`<button>${name}${link?'<span>Sin letra · enlace externo</span>':''}</button>`).join('')}</div>
+    <div id="songs">${songs.map(({name,verses,link,video})=>`<button>${name}${verses?'':`<span>Sin letra${link?' · enlace externo':video?' · en video':''}</span>`}</button>`).join('')}</div>
     <h3 id="songName" tabindex="-1"></h3>
     <div id="modes"><button id="normal">Escuchar</button><button id="karaoke">Karaoke · con letra</button></div>
     <div id="player"></div><div id="lyrics"></div>
@@ -180,8 +180,9 @@ function showSong(index,mode){
      <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">Abrir en YouTube ↗</a>`:
     '<small>Sin conexión. Los videos necesitan internet.</small>'
   const refrain=chorus?`<blockquote><small>Coro</small><p>${chorus}</p></blockquote>`:''
-  $('lyrics').innerHTML=(video?'<small class="note">Versión para cantar en familia. La grabación puede variar. En karaoke, sigue la letra del video.</small>':'')+
-    (link?`<p>Para cantar en familia, de memoria.</p><a target="_blank" rel="noopener noreferrer" href="${link}">Abrir en YouTube ↗</a><small class="note">Es un sitio externo: se abre en otra pestaña y necesita internet.</small>`:'')+
+  $('lyrics').innerHTML=(!video?'':`<small class="note">${verses.length?'Versión para cantar en familia. La grabación puede variar. En karaoke, sigue la letra del video.':'Aquí no está la letra. Síguela en el video de karaoke, que necesita internet.'}</small>`)+
+    (video||verses.length?'':'<p>Para cantar en familia, de memoria.</p>')+
+    (link?`<a target="_blank" rel="noopener noreferrer" href="${link}">Abrir en YouTube ↗</a><small class="note">Es un sitio externo: se abre en otra pestaña y necesita internet.</small>`:'')+
     (startChorus?refrain:'')+verses.map((v,i)=>`<small>Estrofa ${i+1}</small><p>${v}</p>${refrain}`).join('')+
     `<small class="note">Letra: ${source}</small>`
   save()
