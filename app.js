@@ -223,6 +223,8 @@ function render(initial=false,mark=null){
 }
 history.scrollRestoration='manual'
 window.onpopstate=()=>render(false,history.state?.mark)
+// La marca que deja la actualización no debe quedar en los enlaces que se comparten.
+if(location.search.includes('nueva=')) history.replaceState(history.state,'',location.pathname+location.hash)
 let saved
 try{saved=JSON.parse(setting('lectura'))}catch{}
 render(true,saved?.hash===location.hash?saved:null)

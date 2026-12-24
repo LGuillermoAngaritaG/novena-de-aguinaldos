@@ -1,5 +1,5 @@
 const prefix='mi-novena-'+self.registration.scope+'-'
-const version=prefix+'4'
+const version=prefix+'5'
 const files=[
   "./",
   "index.html",
@@ -27,15 +27,23 @@ const files=[
   "assets/x.svg"
 ]
 // «reload» evita guardar una mezcla de archivos viejos y nuevos tras publicar.
+const born=Date.now()
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(version).then(cache=>cache.addAll(files.map(file=>new Request(file,{cache:'reload'})))).then(()=>self.skipWaiting()))
 })
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
-    for(const name of await caches.keys()){
-      if(name.startsWith(prefix)&&name!==version) await caches.delete(name)
-    }
+    const old=(await caches.keys()).filter(name=>name.startsWith(prefix)&&name!==version)
+    for(const name of old) await caches.delete(name)
     await self.clients.claim()
+    // Quien ya tenía la página la ve cambiar a la versión nueva recién abierta.
+    // Si la descarga tardó, no se interrumpe la lectura: cambia la próxima vez.
+    if(!old.length||Date.now()-born>10000) return
+    for(const client of await self.clients.matchAll({type:'window'})){
+      const url=new URL(client.url)
+      url.searchParams.set('nueva',version.slice(prefix.length))
+      client.navigate(url).catch(()=>{})
+    }
   })())
 })
 self.addEventListener('fetch',event=>{

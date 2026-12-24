@@ -8,11 +8,14 @@ import * as playwright from 'playwright'
 
 const root=resolve(process.env.SITIO||'.')
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.png':'image/png','.webmanifest':'application/manifest+json'}
+let older=false
 const serve=()=>createServer((request,response)=>{
   let path=new URL(request.url,'http://x').pathname
   if(path.endsWith('/')) path+='index.html'
   if(!existsSync(root+path)) return response.writeHead(404).end()
-  response.writeHead(200,{'content-type':types[extname(path)]||'text/plain'}).end(readFileSync(root+path))
+  let body=readFileSync(root+path)
+  if(older&&/sw\.js|index\.html/.test(path)) body=String(body).replace(/(prefix\+'|\?v=)\d+/g,'$10')
+  response.writeHead(200,{'content-type':types[extname(path)]||'text/plain','cache-control':'max-age=600'}).end(body)
 })
 let browser, server, url
 before(async()=>{
@@ -177,4 +180,28 @@ test('el aviso del día de hoy no impide guardar el lugar en otro día',async t=
   assert.equal(await page.isVisible('#resume'),true)
   await readTo(page,5)
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.lectura).place.index),5)
+})
+test('la versión de los enlaces y la de la copia sin conexión son la misma',()=>{
+  const version=readFileSync(root+'/sw.js','utf8').match(/prefix\+'(\d+)'/)[1]
+  const links=[...readFileSync(root+'/index.html','utf8').matchAll(/(?:src|href)="[^"]+\.(?:js|css)([^"]*)"/g)].map(m=>m[1])
+  assert.ok(links.length===4)
+  for(const link of links) assert.equal(link,'?v='+version)
+})
+test('después de publicar basta abrir una vez para ver la versión nueva',async t=>{
+  older=true
+  t.after(()=>older=false)
+  const context=await browser.newContext()
+  t.after(()=>context.close())
+  const first=await context.newPage()
+  await first.goto(url+'#dia-9-gozos')
+  await first.waitForFunction(()=>navigator.serviceWorker.controller)
+  assert.match(await first.innerHTML('head'),/app\.js\?v=0"/)
+  await first.waitForTimeout(500)
+  await first.close()
+  older=false
+  const page=await context.newPage()
+  await page.goto(url+'#dia-9-gozos')
+  await page.waitForFunction(()=>document.head.innerHTML.includes('app.js?v=')&&!document.head.innerHTML.includes('app.js?v=0"'),null,{timeout:15000})
+  await page.waitForFunction(()=>document.querySelector('#title')?.textContent)
+  assert.equal(page.url(),url+'#dia-9-gozos')
 })
