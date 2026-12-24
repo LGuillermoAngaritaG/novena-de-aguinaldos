@@ -67,5 +67,5 @@ const lecturas = {
     "¡Ven ante mis ojos, de ti enamorados!\n¡Bese ya tus plantas, bese ya tus manos!\nProsternado en tierra te tiendo los brazos,\ny aun más que mis frases te dice mi llanto.",
     "¡Ven, Salvador nuestro, por quien suspiramos!\n¡Ven a nuestras almas! ¡Ven, no tardes tanto!"
   ],
-  "letra": "¡Noche de paz, noche de amor!\nTodo duerme en derredor.\nEntre los astros que esparcen su luz,\nbella anunciando al niñito Jesús,\nbrilla la estrella de paz,\nbrilla la estrella de paz.\n\n¡Noche de paz, noche de amor!\nEn el campo, al pastor,\ncoros celestes proclaman salud,\ngracias y glorias en su plenitud,\npor nuestro buen Redentor.\n\n¡Noche de paz, noche de amor!\nVed qué bello resplandor\nluce en el rostro del Niño Jesús,\nen el pesebre, del mundo la luz,\nastro de eterno fulgor."
+  "letra": "¡Noche de paz, noche de amor!\nTodo duerme en derredor.\nEntre los astros que esparcen su luz,\nbella anunciando al niñito Jesús,\nbrilla la estrella de paz,\nbrilla la estrella de paz.\n\n¡Noche de paz, noche de amor!\nOye humilde el fiel pastor\ncoros celestes que anuncian salud,\ngracias y glorias en gran plenitud,\npor nuestro buen Redentor,\npor nuestro buen Redentor.\n\n¡Noche de paz, noche de amor!\nVed qué bello resplandor\nluce en el rostro del Niño Jesús,\nen el pesebre, del mundo la luz,\nastro de eterno fulgor,\nastro de eterno fulgor."
 };

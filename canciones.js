@@ -1,34 +1,14 @@
 // Versiones para leer en familia. Los arreglos cantados pueden variar.
-// De dónde sale cada letra: FUENTES.md. Los que no llevan «verses» tienen la letra protegida o sin prueba suficiente de que sea de dominio público.
+// Cada villancico trae la letra completa, de dominio público, y un video que la canta. De dónde sale cada uno: FUENTES.md.
 const songs = [
   {
-    name: 'Noche de paz', video: 'eEKd8rM0qf0', karaoke: '0d9CdW2Lr3Y',
-    source: 'versión tradicional completa de «El himnario evangélico», Nueva York, 1893, atribuida a Federico Fliedner (1845-1901).',
+    name: 'Noche de paz', video: '2IS1RGSebz4', channel: 'Art Aguilera',
+    note: 'El video es una pista de karaoke.',
+    source: '«El nuevo himnario evangélico», Nueva York, 1915. Se atribuye a Federico Fliedner (1845-1901).',
     verses: lecturas.letra.split('\n\n')
   },
   {
-    name: 'Tutaina', video: '0LkaKKh1RCg', karaoke: 'TK7N4WV9Ipw',
-    source: 'autor sin confirmar. Por eso no se copia aquí.'
-  },
-  {
-    name: 'Mi burrito sabanero',
-    link: 'https://www.youtube.com/watch?v=rL8mjg3bScA',
-    source: 'Hugo Blanco. Tiene derechos de autor, por eso no se copia aquí.'
-  },
-  {
-    name: 'Campana sobre campana', video: 'Is9ph9d0RDY', karaoke: 'NShMHvNObPM',
-    source: 'autor sin confirmar. Por eso no se copia aquí.'
-  },
-  {
-    name: 'Los peces en el río', video: '-TfahCACWJ8', karaoke: 'U5pzX-jOpSs',
-    source: 'autor sin confirmar. Por eso no se copia aquí.'
-  },
-  {
-    name: 'Vamos, pastores, vamos',
-    source: 'unas fuentes la atribuyen a Evaristo Ciria y otras a Jeremías Quintero. Por eso no se copia aquí.'
-  },
-  {
-    name: 'A la nanita nana',
+    name: 'A la nanita nana', video: 'gVXjKcFkMg8', channel: 'Contraseña Records',
     source: 'Juan Francisco Muñoz y Pabón, 1904. Versión breve que se canta hoy.',
     startChorus: true,
     chorus: `A la nanita nana,
@@ -63,7 +43,129 @@ bendito sea.`
     ]
   },
   {
-    name: 'De tierra lejana venimos',
+    name: 'Pastores, venid', video: 'GdxesigTCjo', channel: 'apolonio aguirre',
+    note: 'En el video, el coro dice «a adorar al Niño».',
+    source: 'popular. Coro impreso en 1882; estrofas, en 1865 y 1907.',
+    chorus: `Pastores, venid;
+pastores, llegad;
+que el Rey de los cielos
+ha nacido ya.`,
+    verses: [
+      `En el portal de Belén
+hay estrellas, sol y luna;
+la Virgen y san José,
+y el Niño que está en la cuna.`,
+      `Y en el portal de Belén
+hacen lumbre los pastores
+para calentar al Niño
+que ha nacido entre las flores.`,
+      `En el portal de Belén
+nació un clavel encarnado,
+que por redimir al mundo
+se ha vuelto lirio morado.`
+    ]
+  },
+  {
+    name: 'En Belén tocan a fuego', video: '4Bx1c5zY2BA', channel: 'VideoKidsTV Dibujos',
+    note: 'En el video cantan «brincan y saltan».',
+    source: 'popular. Coro impreso en Burgos en 1903; estrofas, en 1859 y 1865.',
+    startChorus: true,
+    chorus: `Brincan y bailan
+los peces en el río,
+brincan y bailan
+de ver a Dios nacido.
+Brincan y bailan
+los peces en el agua,
+brincan y bailan
+de ver nacida el alba.`,
+    verses: [
+      `En Belén tocan a fuego,
+del portal salen las llamas,
+porque dicen que ha nacido
+el Redentor de las almas.`,
+      `La Virgen está lavando
+y tendiendo en el romero,
+los pajaritos cantaban
+y el agua se iba riendo.`
+    ]
+  },
+  {
+    name: 'Madre, a la puerta hay un niño', video: 'CWAZnHE-07A', channel: 'Hermanos Galindo',
+    note: 'El video canta las tres primeras estrofas, con algunas palabras distintas.',
+    source: 'romance popular de Sevilla, impreso en 1916.',
+    verses: [
+      `Madre, a la puerta hay un niño
+más hermoso que el sol bello.
+Yo digo que tenga frío,
+porque viene medio en cueros.
+«Pues dile que entre,
+se calentará,
+porque en esta tierra
+ya no hay caridad;
+porque la que había
+se ha acabado ya».`,
+      `Entró el niño, se sentó;
+se hizo que se calentaba.
+Le preguntó la patrona:
+«¿De qué tierra? ¿De qué patria?».
+«Mi padre, del cielo;
+mi madre, también;
+yo bajé a la tierra
+para padecer».`,
+      `«Hazle la cama a este niño
+en la alcoba y con primor».
+«No me la haga usted, señora,
+que mi cama es un rincón,
+que mi cama es el suelo
+desde que nací,
+y hasta que me muera
+ha de ser así».`,
+      `Antes que fuera de día
+el niño se levantó.
+Le dijo a la patroncita:
+«Usted quedará con Dios.
+Con Dios, patroncita,
+la paga vendrá;
+si no esta noche,
+por la madrugá».`,
+      `Antes que fuera de día
+ya estaba el niño en la puerta,
+con una fanega de trigo
+y en la mano una peseta.
+«Tome usted, patrona,
+tome usted, mujer,
+tome usted la paga
+del anochecer».`
+    ]
+  },
+  {
+    name: 'Venid, fieles todos', video: 'JjXq2q0qzos', channel: 'El Divino Salvador',
+    source: 'Juan Bautista Cabrera, 1878. Se canta con la música de «Adeste fideles».',
+    verses: [
+      `Venid, fieles todos; a Belén marchemos
+de gozo triunfantes, henchidos de amor,
+y al Rey de los cielos humilde veremos:
+Venid, adoremos a Cristo el Señor.`,
+      `El que es Hijo eterno del eterno Padre,
+y Dios verdadero que al mundo creó,
+al seno virgíneo bajó de una madre:
+Venid, adoremos a Cristo el Señor.`,
+      `En pobre pesebre yace reclinado,
+al hombre ofreciendo eternal salvación,
+el santo Mesías, el Verbo humanado:
+Venid, adoremos a Cristo el Señor.`,
+      `Cantad jubilosas, célicas criaturas;
+resuenen los cielos con vuestra canción:
+¡Al Dios bondadoso gloria en las alturas!
+Venid, adoremos a Cristo el Señor.`,
+      `Jesús, celebramos tu bendito nombre
+con himnos solemnes de grato loor;
+por siglos eternos adórete el hombre.
+Venid, adoremos a Cristo el Señor.`
+    ]
+  },
+  {
+    name: 'De tierra lejana venimos', video: 'X5hOrlHMtJs', channel: 'Linnea Monson',
     source: 'canción de Reyes de Puerto Rico, atribuida a Manuel Fernández Juncos (1846-1928).',
     chorus: `Oh, brillante estrella
 que anuncias la aurora,
@@ -93,55 +195,29 @@ que inspira tristeza.`
     ]
   },
   {
-    name: 'Venid, fieles todos',
-    source: 'Juan Bautista Cabrera, 1878. Se canta con la música de «Adeste fideles».',
-    verses: [
-      `Venid, fieles todos; a Belén marchemos
-de gozo triunfantes, henchidos de amor,
-y al Rey de los cielos humilde veremos:
-Venid, adoremos a Cristo el Señor.`,
-      `El que es Hijo eterno del eterno Padre,
-y Dios verdadero que al mundo creó,
-al seno virgíneo bajó de una madre:
-Venid, adoremos a Cristo el Señor.`,
-      `En pobre pesebre yace reclinado,
-al hombre ofreciendo eternal salvación,
-el santo Mesías, el Verbo humanado:
-Venid, adoremos a Cristo el Señor.`,
-      `Cantad jubilosas, célicas criaturas;
-resuenen los cielos con vuestra canción:
-¡Al Dios bondadoso gloria en las alturas!
-Venid, adoremos a Cristo el Señor.`,
-      `Jesús, celebramos tu bendito nombre
-con himnos solemnes de grato loor;
-por siglos eternos adórete el hombre.
-Venid, adoremos a Cristo el Señor.`
-    ]
-  },
-  {
-    name: 'Venid, pastorcillos',
-    source: 'Francisco Martínez de la Rosa (1787-1862).',
+    name: 'Venid, pastorcillos', video: '4v1F5tF3Ujo', channel: 'Ptr. Luis E. López',
+    source: 'Francisco Martínez de la Rosa (1787-1862), según «El nuevo himnario evangélico», 1915.',
     verses: [
       `Venid, pastorcillos,
 venid a adorar
 al Rey de los cielos
-que nacido está.
+que nace en Judá.
 Sin ricas ofrendas
-no temáis llegar,
-que al Niño le agradan
-la fe y voluntad.`,
+podemos llegar,
+que el Niño prefiere
+la fe y la bondad.`,
       `Un rústico techo
 abrigo le da,
 por cuna un pesebre,
-por templo un portal.
-En lecho de pajas
+por templo un portal;
+en lecho de pajas
 incógnito está
-quien ve las estrellas
-a sus pies brillar.`,
+quien quiso a los astros
+su gloria prestar.`,
       `Hermoso lucero
 le vino a anunciar,
 y magos de Oriente
-buscándole van:
+buscándole van;
 delante se postran
 del Rey de Judá,
 de incienso, oro y mirra
@@ -149,7 +225,7 @@ tributo le dan.`
     ]
   },
   {
-    name: '¡Oh, santísimo, felicísimo!',
+    name: '¡Oh, santísimo, felicísimo!', video: 'N_pmSTBrpI8', channel: 'Himnos Inspirados Asambleas de Dios El Salvador',
     source: 'Juan Bautista Cabrera, impresa en 1893. Se canta con la melodía siciliana «O sanctissima».',
     chorus: `¡Alegría, alegría, cristiandad!`,
     verses: [
@@ -168,34 +244,61 @@ danos tu consuelo.`
     ]
   },
   {
-    name: 'Oíd un son en alta esfera',
-    source: 'sin firma, impresa en 1893. Se canta con la música de Mendelssohn.',
+    name: 'Suenen dulces himnos', video: 'JQwh7MYudrg', channel: 'Dios en la música',
+    source: 'Juan Bautista Cabrera, 1878.',
+    chorus: `¡Gloria! ¡Gloria sea a nuestro Dios!
+¡Gloria! Sí, cantemos a una voz.
+Y el cantar de gloria que se oyó en Belén
+sea nuestro cántico también.`,
+    verses: [
+      `¡Suenen dulces himnos, gratos al Señor,
+y óiganse en concierto universal!
+Desde el alto cielo baja el Salvador
+para beneficio del mortal.`,
+      `Montes y collados fluyan leche y miel,
+y abundancia esparzan y solaz.
+Gócense los pueblos, gócese Israel,
+que a la tierra viene ya la paz.`,
+      `Salte, de alegría lleno, el corazón,
+la abatida y pobre humanidad;
+Dios se compadece viendo su aflicción,
+y le muestra buena voluntad.`,
+      `Lata en nuestro pecho noble gratitud
+hacia Él que nos brinda redención;
+y a Jesús el Cristo, que nos da salud,
+tributemos nuestra adoración.`
+    ]
+  },
+  {
+    name: 'Oíd un son en alta esfera', video: '9RYT3jhAdlw', channel: 'Musica Niños',
+    note: 'El video es una pista de karaoke.',
+    source: '«El nuevo himnario evangélico», 1915. Se canta con la música de Mendelssohn.',
     verses: [
       `Oíd un son en alta esfera:
 «¡En los cielos gloria a Dios,
-al mortal paz en la tierra!»,
+y al mortal paz en la tierra!»,
 canta la celeste voz.
-Con los cielos alabemos,
-al eterno Rey cantemos,
-a Jesús, a nuestro bien,
+Con los cielos alabemos
+al eterno Rey; cantemos
+a Jesús, que es nuestro bien,
 con el coro de Belén;
 canta la celeste voz:
 «¡En los cielos gloria a Dios!»`,
       `El Señor de los señores,
 el Ungido celestial,
 a salvar los pecadores
-bajó al seno virginal.
-Loor al Verbo encarnado,
+vino al seno virginal.
+Gloria al Verbo encarnado,
 en humanidad velado;
 gloria al Santo de Israel,
-cuyo nombre Emmanuel:
+cuyo nombre es Emmanuel:
 canta la celeste voz:
 «¡En los cielos gloria a Dios!»`,
       `Príncipe de paz eterna,
-gloria a ti, a ti, Jesús;
+gloria a ti, Señor Jesús;
 entregando el alma tierna,
 tú nos traes vida y luz.
-Has tu majestad dejado
+Has tu majestad dejado,
 y buscarnos te has dignado;
 para darnos el vivir,
 a la muerte quieres ir.
@@ -204,331 +307,200 @@ Canta la celeste voz:
     ]
   },
   {
-    name: 'Una pandereta suena',
-    source: 'popular andaluza, impresa en 1859 y 1865.',
+    name: 'Gloria a Dios en las alturas', video: 'EDP9RU8h90A', channel: 'Ani Ann',
+    source: 'Juan Bautista Cabrera (1837-1916), en «El nuevo himnario evangélico», 1915.',
     verses: [
-      `Una pandereta suena,
-yo no sé por dónde va,
-camina para Belén
-hasta llegar al portal.`,
-      `Al ruido que llevaba,
-el santo José salió:
-«No me despertéis al Niño,
-que ahora poco se durmió».`,
-      `Lo ha dormido entre sus brazos
-aquella que lo parió,
-y su canto era tan dulce
-que pudo dormir a Dios.`,
-      `Un soldadito ha llegado;
-como el orbe goza paz,
-se queda de centinela
-a la puerta del portal.`
+      `Gloria a Dios en las alturas,
+que mostró su gran amor,
+dando a humanas criaturas
+un potente Salvador.
+Con los himnos de los santos
+hagan coro nuestros cantos
+de alabanza y gratitud
+por la divinal salud;
+y digamos a una voz:
+¡En los cielos gloria a Dios!`,
+      `Gloria a Dios la tierra cante
+al gozar de su bondad,
+pues le brinda paz constante
+en su buena voluntad.
+Toda tribu y lenguas todas
+al Excelso eleven odas
+por el rey Emmanuel
+que les vino de Israel;
+y prorrumpan a una voz:
+¡En los cielos gloria a Dios!`,
+      `Gloria a Dios la Iglesia entona,
+rota al ver su esclavitud
+por Jesús, que es su corona,
+su cabeza y plenitud.
+Vigilante siempre vive
+y a la lucha se apercibe,
+mientras llega su solaz
+en la gloria y plena paz;
+donde exclama a una voz:
+¡En los cielos gloria a Dios!`
     ]
   },
   {
-    name: 'Esta noche es Nochebuena',
-    source: 'popular andaluza, recogida por Fernán Caballero en 1859.',
-    chorus: `Y dijo Melchor:
-toquen, toquen esos instrumentos
-y alégrese el mundo,
-que ha nacido Dios.`,
+    name: 'Los heraldos celestiales', video: 'tiupEwNmNEY', channel: 'Alf Munoz R',
+    note: 'El video canta las estrofas 1, 3 y 4.',
+    source: 'Charles Wesley, traducido por P. Castro, en «El nuevo himnario evangélico», 1915.',
     verses: [
-      `Esta noche es Nochebuena
-y no es noche de dormir,
-que está la Virgen de parto
-y a las doce ha de parir.`,
-      `La Nochebuena se viene,
-la Nochebuena se va;
-nosotros también nos vamos,
-pero no volvemos más.`,
-      `Cuando la Virgen parió,
-se encontró en el portal sola;
-lo primero que acudió
-fue un pastor y una pastora.`,
-      `Un pastor comiendo sopas
-en el aire divisó
-un ángel que le decía:
-«Ya ha nacido el Redentor».`
+      `Los heraldos celestiales
+cantan con sonora voz:
+¡Gloria al Rey recién nacido,
+que del cielo descendió!
+Paz, misericordia plena,
+franca reconciliación
+entre Dios, tan agraviado,
+y el mortal que le ofendió.`,
+      `La Divinidad sublime
+en la carne se veló;
+ved a Dios morando en carne,
+y adorad al Hombre-Dios.
+Emmanuel, Dios con nosotros,
+a la tierra descendió;
+y hecho hombre, con los hombres
+tiene ya su habitación.`,
+      `Salve, Príncipe glorioso
+de la paz y del perdón;
+salve a ti, que de justicia
+eres el divino Sol.
+Luz y vida resplandecen
+a tu grata aparición,
+y en tus blancas alas traes
+la salud al pecador.`,
+      `Nace manso, despojado
+de su gloria y esplendor,
+porque no muramos todos
+en fatal condenación;
+nace, sí, para que el hombre
+tenga en él resurrección,
+nace para que renazca
+a la vida el pecador.`,
+      `Ven, oh tú, de las naciones
+deseado con ardor;
+ven, simiente vencedora
+que Moisés profetizó;
+ven, aplasta la cabeza
+ponzoñosa del dragón,
+que el veneno del pecado
+en nosotros infiltró.`,
+      `Borra tú la semejanza
+que el primer Adán nos dio;
+y a la tuya, Adán perfecto,
+forma nuestro corazón.
+Desde el trono do te sientas
+como Hombre y como Dios,
+¡oh, Jesús!, pon en nosotros
+tu maravilloso amor.`
     ]
   },
   {
-    name: 'A Belén, Belén, pastores',
-    source: 'popular andaluza, recogida por Fernán Caballero en 1859.',
-    chorus: `Zamirandar y andandillo,
-zamirandillo y andar.`,
+    name: 'Venid, pequeñuelos', video: 'Cmv-BGsmu9k', channel: 'Alf Munoz R',
+    source: 'sin firma, en «El nuevo himnario evangélico», 1915.',
     verses: [
-      `A Belén, Belén, pastores,
-a ver al nieto de Ana,
-que trae un león atado
-con una cuerda de lana.`,
-      `La Virgen se fue a lavar
-sus manos blancas al río;
-el sol se quedó parado,
-la mar perdió su ruido.`,
-      `Los pastores de Belén
-todos juntos van por leña,
-para calentar al Niño
-que nació la Nochebuena.`,
-      `La Virgen está lavando
-y tendiendo en el romero,
-los pajaritos cantaban
-y el agua se iba riendo.`,
-      `La Virgen se está peinando,
-su peine de marfil era;
-rayos de sol sus cabellos,
-la cinta la primavera.`,
-      `Todos le llevan al Niño,
-yo no tengo que llevarle;
-le llevaré el corazón,
-que le sirva de pañales.`,
-      `Tomad ese capillito,
-hecho de flores está,
-para abrigar la cabeza
-de ese Niño celestial.`
+      `Venid, pequeñuelos, venid sin tardar,
+venid al pesebre, venid a admirar
+del Padre en los cielos el don sin igual;
+¡a él sea la gloria, la paz al mortal!`,
+      `Mirad en pesebre de pobre portal
+lindísimo Niño en un blanco pañal.
+Un rayo ilumina su rostro infantil;
+en vez de la púrpura sirve heno vil.`,
+      `Mirad en su cuna, niñitos, la paz;
+José con María contemplan la faz;
+hay píos pastores orando alredor;
+en lo alto mil ángeles cantan loor.`,
+      `Vosotros con ellos, oh niños, cantad;
+con ellos dad gracias, las manos alzad:
+al coro celeste las voces unid,
+del Padre y del Hijo el amor bendecid.`
     ]
   },
   {
-    name: 'En el portal de Belén',
-    source: 'coplas escogidas del «Cancionero popular» de 1865.',
+    name: 'Tú dejaste tu trono', video: 'NRahDjD9Kcc', channel: 'CoroIEMA',
+    note: 'El video canta las estrofas 1, 2 y 5.',
+    source: 'Emily E. S. Elliott, 1864, en «El himnario evangélico», Nueva York, 1893.',
+    chorus: `Ven a mi corazón, ¡oh, Cristo!,
+pues en él hay lugar para ti.
+Ven a mi corazón, ¡oh, Cristo!, ven;
+pues en él hay lugar para ti.`,
     verses: [
-      `En el portal de Belén
-hay estrellas, sol y luna;
-la Virgen y san José,
-y el Niño que está en la cuna.`,
-      `Pastores, venid, venid,
-veréis lo que no habéis visto,
-en el portal de Belén
-el nacimiento de Cristo.`,
-      `Los pastores que supieron
-que el Niño estaba en Belén
-se dejaron las ovejas
-y apretaron a correr.`,
-      `Los pastores daban saltos
-y bailaban de contento,
-al par que los angelitos
-tocaban los instrumentos.`,
-      `Todos le llevan al Niño,
-yo también le llevaré
-una torta de manteca
-y un jarro de blanca miel.`,
-      `Esta noche nace el Niño
-entre la paja y el hielo.
-¡Quién pudiera, Niño mío,
-vestirte de terciopelo!`,
-      `En el portal de Belén
-nació un clavel encarnado,
-que por redimir al mundo
-se ha vuelto lirio morado.`
+      `Tú dejaste tu trono y corona por mí,
+al venir a Belén a nacer;
+mas a ti no fue dado el entrar al mesón,
+y en pesebre te hicieron nacer.`,
+      `Alabanzas celestes los ángeles dan
+en que rinden al Verbo loor;
+mas humilde viniste a la tierra, Señor,
+a dar vida al más vil pecador.`,
+      `Siempre pueden las zorras sus cuevas tener,
+y las aves sus nidos también,
+mas el Hijo del Hombre no tuvo un lugar
+en el cual reclinara su sien.`,
+      `Tú viniste, Señor, con tu gran bendición
+para dar libertad y salud,
+mas con odio y desprecio te hicieron morir,
+aunque vieron tu amor y virtud.`,
+      `Alabanzas sublimes los cielos darán
+cuando vengas glorioso de allí,
+y tu voz entre nubes dirá: «Ven a mí,
+que hay lugar junto a mí para ti».`
     ]
   },
   {
-    name: 'La predicción de la gitana',
-    source: 'popular andaluza, recogida por Fernán Caballero en 1859.',
-    chorus: `Las cosas que sé,
-oh, mi dulce amor,
-las llevo clavadas
-en mi corazón.`,
+    name: 'Astro más bello', video: 'tseEPSsI-QQ', channel: 'Iglesia Presbiteriana Biblica Smirna',
+    source: 'Reginald Heber, traducido por T. M. Westrup, en «El himnario evangélico», Nueva York, 1893.',
     verses: [
-      `Una gitana se acerca
-al pie de la Virgen pura,
-hincó la rodilla en tierra
-y le dijo la ventura.`,
-      `«Madre del amor hermoso
-—así le dice a María—,
-a Egipto irás con el Niño
-y José en tu compañía.`,
-      `Saldrás a la medianoche,
-ocultando al sol divino;
-pasaréis muchos trabajos
-durante todo el camino.`,
-      `Os irá bien con mi gente,
-os tratarán con cariño;
-los ídolos, cuando entréis,
-vendrán al suelo rendidos».`,
-      `Mirando al Niño divino,
-le decía enternecida:
-«¡Cuánto tienes que pasar,
-lucerito de mi vida!`,
-      `La cabeza de este Niño,
-tan hermosa y agraciada,
-luego la hemos de ver
-con espinas traspasada.`,
-      `Las manitas de este Niño,
-tan blancas y torneadas,
-luego las hemos de ver
-en una cruz enclavadas.`,
-      `Los piececitos del Niño,
-tan chicos y sonrosados,
-luego los hemos de ver
-con un clavo taladrados.`,
-      `Andarás de monte en monte
-haciendo mil maravillas;
-en uno sudarás sangre,
-en otro darás la vida.`,
-      `Morirás en vera cruz,
-levantada en el Calvario,
-que a tanto te obligará
-ese tu amor extremado.`,
-      `La más cruel de tus penas,
-te la predigo con llanto,
-será que en tus redimidos,
-Señor, hallarás ingratos».`
+      `Astro más bello de toda la cohorte,
+suave, argentina, miramos tu luz;
+haznos visible el lejano horizonte:
+guíanos al lecho del Niño Jesús.`,
+      `¡Vedlo dormido!, por cuna un pesebre:
+quiso entre pobres humilde nacer;
+ángeles ven en aquel Ser endeble
+al que dispone de todo poder.`,
+      `¿Qué le traeremos? ¿La mirra más fina?
+¿Ricos aromas del último mar?
+¿Oro sacado de todas las minas?
+¿Cómo la fe en él podremos mostrar?`,
+      `Vanos serán todos esos presentes:
+dones no pueden su gracia alcanzar:
+muévenle cuantos respiran fervientes
+preces sinceras que puede aceptar.`
     ]
   },
   {
-    name: 'La Virgen y el ciego',
-    source: 'romance popular andaluz, recogido por Fernán Caballero en 1859.',
+    name: 'Aquel rosal lejano', video: 'RVogL1XAdAs', channel: 'Iglesia Anglicana España (IERE)',
+    source: 'impresa en «El himnario evangélico», 1893. La iglesia que la canta la atribuye a Federico Fliedner (1845-1901).',
     verses: [
-      `Huyendo del fiero Herodes,
-que al Niño quiere perder,
-hacia Egipto se encaminan
-María, su Hijo y José.`,
-      `En medio de aquel camino
-pidió el Niño de beber.
-«No pidas agua, mi Niño,
-no pidas agua, mi bien,
-que los ríos vienen turbios
-y no se pueden beber.`,
-      `Andemos más adelante,
-que hay un verde naranjuez,
-y es un ciego que lo guarda,
-es un ciego que no ve».`,
-      `«Ciego, dame una naranja
-para callar a Manuel».
-«Coja usted las que usted quiera,
-que toditas son de usted».`,
-      `La Virgen, como es tan buena,
-no ha cogido más que tres:
-una se la dio a su Niño
-y otra se la dio a José,
-otra se quedó en la mano
-para la Virgen oler.`,
-      `Saliendo por el vallado,
-el ciego comenzó a ver.
-«¿Quién ha sido esta señora
-que me ha hecho tanto bien?
-Será la Virgen María,
-que al que es ciego le hace ver».`
+      `Aquel rosal lejano
+al fin la rosa dio
+que un amoroso arcano
+al hombre prometió.
+Venid a ver, venid,
+la flor del soberano
+linaje de David.`,
+      `Con júbilo el pasado
+predijo el sin igual
+portento al hombre dado
+por madre virginal.
+Cantemos hoy también
+al Niño deseado,
+sonrisa de Belén.`,
+      `Gentil botón que asoma
+tan lisonjero ya,
+abierto, ¡cuánta aroma
+al mundo exhalará!
+Oh, buen Jesús, en ti
+¡qué olor de vida toma
+la humanidad feliz!`
     ]
   },
   {
-    name: 'Vamos, pastorcillos',
-    source: 'anónima, de las «Letrillas místicas» de Navidad, Barcelona, 1820.',
-    chorus: `Démonos prisa
-luego a marchar,
-pronto y con brío
-el paso alargar,
-que pues ha nacido
-para nuestro bien,
-hemos de adorarle,
-darle el parabién.`,
-    verses: [
-      `Vamos, pastorcillos,
-prontos a Belén,
-que Dios ha nacido
-para nuestro bien.`,
-      `Envuelto en pañales
-y en pobre lugar,
-según dijo el ángel,
-lo hemos de encontrar.`,
-      `Esta feliz nueva
-debemos honrar,
-y llenos de gozo
-a Dios alabar.`,
-      `Con celestes voces
-he oído entonar
-gloria en las alturas
-y en los hombres paz.`,
-      `Oh, mi Niño hermoso,
-oh, Dios inmortal,
-has nacido humilde
-y en este portal.`,
-      `Aunque yo os vea
-en este lugar,
-sé que es grande el reino
-que habéis de ocupar.`,
-      `Entre aquestas pajas
-y pobre portal
-quedan mis amores,
-oh, Dios inmortal.`,
-      `Celebren los hombres
-con grande primor
-las muchas finezas
-de su Salvador.`,
-      `En nombre de todos,
-oh, Dios de Israel,
-gracias infinitas
-os pedimos fiel.`
-    ]
-  },
-  {
-    name: 'Di, Niño hermoso',
-    source: 'anónima, de las «Letrillas místicas» de Navidad, Barcelona, 1820.',
-    chorus: `Amor que tengo
-al hombre, y vengo
-para librarle
-de todo mal.`,
-    verses: [
-      `Di, Niño hermoso,
-hoy que has nacido,
-¿quién te ha traído
-en el portal?`,
-      `¿Qué significa,
-dulce bien mío,
-sufrir el frío
-sin dar señal?`,
-      `Apenas naces,
-que ya padeces,
-¿por quién te ofreces
-a pena tal?`,
-      `Dime quién eres,
-oh, tierno Infante,
-pues tu semblante
-no tiene igual.`,
-      `Soy el más rico
-de todo el mundo,
-soy sin segundo
-y el principal.`,
-      `Soy, no lo dudes,
-Dios y hombre junto,
-al mismo punto
-físico y real.`,
-      `¡Oh! ¿Quién dijera?
-¡Oh! ¿Quién pensara
-que un Dios tomara
-carne mortal?`
-    ]
-  },
-  {
-    name: 'Gloria a Dios en las alturas',
-    source: 'anónima, de las «Letrillas místicas» de Navidad, Barcelona, 1820.',
-    chorus: `Gloria a Dios en las alturas
-y paz al hombre en la tierra.`,
-    verses: [
-      `Desde el empíreo palacio,
-desde las salas eternas,
-venimos a anunciaros,
-pastorcillos de estas sierras:`,
-      `Ya amaneció el claro día
-que anunciaron los profetas,
-en el que el Sol de justicia
-la culpa eclipsa y destierra:`,
-      `Queda del todo abatido
-por una pura doncella
-aquel dragón infernal
-que al mundo movía guerra:`,
-      `Así, no temáis, pastores;
-id, corred con gran presteza
-a Belén, que allí veréis
-verificada esta nueva:`,
-      `Veréis allí un tierno Infante
-entre pajas y entre bestias,
-envuelto en pobres pañales
-a la Majestad inmensa:`
-    ]
-  },
-  {
-    name: 'Las pajas del pesebre',
+    name: 'Las pajas del pesebre', video: 't8HmhSKjk_c', channel: 'Guillermo Plazas',
     source: 'Lope de Vega, «Pastores de Belén», 1612.',
     verses: [
       `Las pajas del pesebre,
@@ -574,78 +546,276 @@ mañana serán hiel.`
     ]
   },
   {
-    name: 'Venid, niños todos',
-    source: 'sin firma, impresa en «El himnario evangélico», 1893.',
+    name: 'Pues andáis en las palmas', video: 'FWFX1xbo9v8', channel: 'Canción Lírica',
+    source: 'Lope de Vega, «Pastores de Belén», 1612.',
     verses: [
-      `Venid, niños todos, venid sin tardar,
-corred al pesebre en Belén, a admirar
-del Padre en los cielos el don sin igual;
-¡a Él sea la gloria, la paz al mortal!`,
-      `Ved sobre el pesebre de un pobre portal
-lindísimo Niño en blanco pañal.
-Un rayo ilumina su rostro infantil;
-en vez de la púrpura sirve heno vil.`,
-      `Mirad en su cuna, niñitos, su paz;
-José con María contemplan su faz;
-hay píos pastores orando alredor;
-en lo alto mil ángeles cantan loor.`,
-      `También, niños, con los pastores orad;
-con ellos dad gracias, las manos alzad:
-al coro celeste las voces unid,
-del Padre y del Hijo el amor bendecid.`
+      `Pues andáis en las palmas,
+ángeles santos,
+que se duerme mi Niño,
+tened los ramos.`,
+      `Palmas de Belén
+que mueven airados
+los furiosos vientos
+que suenan tanto:
+no le hagáis ruido,
+corred más paso,
+que se duerme mi Niño,
+tened los ramos.`,
+      `El Niño divino,
+que está cansado
+de llorar en la tierra
+por su descanso,
+sosegar quiere un poco
+del tierno llanto,
+que se duerme mi Niño,
+tened los ramos.`,
+      `Rigurosos hielos
+le están cercando,
+ya veis que no tengo
+con qué guardarlo.
+Ángeles divinos
+que vais volando,
+que se duerme mi Niño,
+tened los ramos.`
     ]
   },
   {
-    name: 'Aquel rosal lejano',
-    source: 'sin firma, impresa en «El himnario evangélico», 1893.',
+    name: 'Zagalejo de perlas', video: 'gIJnm760Sec', channel: 'Enrique Guerrero “Música Virreinal”',
+    source: 'Lope de Vega, «Pastores de Belén», 1612.',
     verses: [
-      `Aquel rosal lejano
-al fin la rosa dio
-que un amoroso arcano
-al hombre prometió.
-Venid a ver, venid,
-la flor del soberano
-linaje de David.`,
-      `Con júbilo el pasado
-predijo el sin igual
-portento al hombre dado
-por madre virginal.
-Cantemos hoy también
-al Niño deseado,
-sonrisa de Belén.`,
-      `Gentil botón que asoma
-tan lisonjero ya,
-abierto, ¡cuánta aroma
-al mundo exhalará!
-Oh, buen Jesús, en ti
-¡qué olor de vida toma
-la humanidad feliz!`
+      `Zagalejo de perlas,
+hijo del alba,
+¿dónde vais, que hace frío,
+tan de mañana?`,
+      `Como sois lucero
+del alma mía,
+a traer el día
+nacéis primero;
+pastor y cordero,
+sin choza y lana,
+¿dónde vais, que hace frío,
+tan de mañana?`,
+      `Perlas en los ojos,
+risa en la boca,
+las almas provoca
+a placer y enojos;
+cabellicos rojos,
+boca de grana,
+¿dónde vais, que hace frío,
+tan de mañana?`,
+      `Que tenéis que hacer,
+pastorcico santo,
+madrugando tanto
+lo dais a entender;
+aunque vais a ver
+disfrazado al alma,
+¿dónde vais, que hace frío,
+tan de mañana?`
     ]
   },
   {
-    name: 'Suenen dulces himnos',
-    source: 'Juan Bautista Cabrera, 1878.',
-    chorus: `¡Gloria! ¡Gloria sea a nuestro Dios!
-¡Gloria! Sí, cantemos a una voz.
-Y el cantar de gloria que se oyó en Belén
-sea nuestro cántico también.`,
+    name: 'Mañanicas floridas', video: 'K4txKvVzMBI', channel: 'elaccitano',
+    source: 'Lope de Vega, «El cardenal de Belén», siglo XVII.',
     verses: [
-      `¡Suenen dulces himnos, gratos al Señor,
-y óiganse en concierto universal!
-Desde el alto cielo baja el Salvador
-para beneficio del mortal.`,
-      `Montes y collados fluyan leche y miel,
-y abundancia esparzan y solaz.
-Gócense los pueblos, gócese Israel,
-que a la tierra viene ya la paz.`,
-      `Salte, de alegría lleno, el corazón,
-la abatida y pobre humanidad;
-Dios se compadece viendo su aflicción,
-y le muestra buena voluntad.`,
-      `Lata en nuestro pecho noble gratitud
-hacia Él que nos brinda redención;
-y a Jesús el Cristo, que nos da salud,
-tributemos nuestra adoración.`
+      `Mañanicas floridas
+del frío invierno,
+recordad a mi Niño
+que duerme al hielo.`,
+      `Mañanas dichosas
+del frío diciembre,
+aunque el cielo os siembre
+de flores y rosas,
+pues sois rigurosas
+y Dios es tierno,
+recordad a mi Niño
+que duerme al hielo.`
+    ]
+  },
+  {
+    name: 'Caído se le ha un clavel', video: 'ICW5MIx7bCc', channel: 'CORAL CASTILLA VIEJA',
+    source: 'Luis de Góngora (1561-1627).',
+    verses: [
+      `Caído se le ha un clavel
+hoy a la Aurora del seno;
+¡qué glorioso que está el heno,
+porque ha caído sobre él!`,
+      `Cuando el silencio tenía
+todas las cosas del suelo,
+y coronada de hielo
+reinaba la noche fría,
+en medio la monarquía
+de tiniebla tan cruel,
+caído se le ha un clavel.`,
+      `De un solo clavel ceñida
+la Virgen, aurora bella,
+al mundo le dio, y ella
+quedó cual antes florida.
+A la púrpura caída
+siempre fue el heno fiel;
+caído se le ha un clavel.`,
+      `El heno, pues que fue dino,
+a pesar de tantas nieves,
+de ver en sus brazos leves
+este rosicler divino,
+para su lecho fue lino,
+oro para su dosel;
+caído se le ha un clavel.`
+    ]
+  },
+  {
+    name: 'Riu, riu, chiu', video: 'JUHHyPGmzJc', channel: 'Víctor Cruz Barítono',
+    source: 'anónima, del Cancionero de Uppsala, Venecia, 1556.',
+    startChorus: true,
+    chorus: `Riu, riu, chiu,
+la guarda ribera,
+Dios guarde el lobo
+de nuestra cordera.`,
+    verses: [
+      `El lobo rabioso
+la quiso morder,
+mas Dios poderoso
+la supo defender;
+quísole hacer que
+no pudiese pecar,
+ni aun original
+esta Virgen no tuviera.`,
+      `Este que es nacido
+es el gran monarca,
+Cristo patriarca
+de carne vestido;
+hanos redimido
+con se hacer chiquito:
+aunque era infinito,
+finito se hiciera.`,
+      `Este viene a dar
+a los muertos vida
+y viene a reparar
+de todos la caída;
+es la luz del día
+aqueste mozuelo,
+este es el cordero
+que san Juan dijera.`,
+      `Muchas profecías
+lo han profetizado,
+y aun en nuestros días
+lo hemos alcanzado;
+a Dios humanado
+vemos en el suelo
+y al hombre en el cielo
+porque él lo quisiera.`,
+      `Mira bien que os cuadre,
+que ansina lo oyera,
+que Dios no pudiera
+hacerla más que madre;
+el que era su Padre
+hoy de ella nació,
+y el que la crió
+su hijo se dijera.`,
+      `Yo vi mil garzones
+que andaban cantando,
+por aquí volando,
+haciendo mil sones,
+diciendo a gascones:
+«Gloria sea en el cielo
+y paz en el suelo,
+pues Jesús naciera».`,
+      `Pues que ya tenemos
+lo que deseamos,
+todos juntos vamos,
+presentes llevemos;
+todos le daremos
+nuestra voluntad,
+pues a se igualar
+con nosotros viniera.`
+    ]
+  },
+  {
+    name: 'Dadme albricias, hijos de Eva', video: 'PLSRaXkiOlI', channel: 'Stockholm Ensemble Villancico',
+    source: 'anónima, del Cancionero de Uppsala, Venecia, 1556.',
+    startChorus: true,
+    chorus: `¡Dadme albricias, hijos de Eva!
+—¿Di, de qué dártelas han?
+—Que es nacido el nuevo Adán.
+—¡Oh, hi de Dios, y qué nueva!`,
+    verses: [
+      `Dádmelas y habed placer,
+pues esta noche es nacido
+el Mesías prometido,
+Dios y hombre, de mujer.
+Y su nacer nos relieva
+del pecado y de su afán,
+pues nació el nuevo Adán.
+¡Oh, hi de Dios, y qué nueva!`
+    ]
+  },
+  {
+    name: 'Los Reyes siguen la estrella', video: 'c4lY9giD5Ek', channel: 'Musica Ficta',
+    source: 'Francisco Guerrero, «Canciones y villanescas espirituales», Venecia, 1589.',
+    verses: [
+      `Los Reyes siguen la estrella,
+la estrella sigue al Señor,
+y el Señor de ellos y de ella
+sigue y busca al pecador.`,
+      `Teniendo de Dios noticia,
+buscan con divino celo
+la estrella, al Sol de justicia;
+los Reyes, al Rey del cielo.
+Guiados son de una estrella,
+la estrella, de su Señor,
+y el Señor de ellos y de ella
+sigue y busca al pecador.`,
+      `Buscan al Rey soberano
+los Reyes para adorarle,
+y el rey traidor y tirano
+le busca para matarle.
+Siguen los tres a la estrella,
+la estrella sigue al Señor,
+y el Señor de ellos y de ella
+sigue y busca al pecador.`
+    ]
+  },
+  {
+    name: 'Niño Dios, de amor herido', video: 'NHdmdCQdiM4', channel: 'Escolania del Escorial',
+    source: 'Francisco Guerrero, «Canciones y villanescas espirituales», Venecia, 1589.',
+    verses: [
+      `Niño Dios, de amor herido,
+tan presto os enamoráis,
+que apenas habéis nacido
+cuando de amores lloráis.`,
+      `En esa mortal divisa
+nos mostráis bien el amar,
+pues siendo hijo de risa,
+lo trocáis por el llorar.`,
+      `La risa nos ha cabido,
+el llorar vos lo aceptáis,
+y apenas habéis nacido
+cuando de amores lloráis.`
+    ]
+  },
+  {
+    name: 'A un niño llorando al hielo', video: 'tAAGYnklL7I', channel: 'Musica Ficta',
+    source: 'Francisco Guerrero, «Canciones y villanescas espirituales», Venecia, 1589.',
+    verses: [
+      `A un niño llorando al hielo
+van tres Reyes a adorar,
+porque el niño puede dar
+reinos, vida, gloria y cielo.`,
+      `Nace con tanta bajeza,
+aunque es poderoso Rey,
+porque nos da ya por ley
+abatimiento y pobreza.
+Por esto, llorando al hielo,
+van tres Reyes a adorar,
+porque el niño puede dar
+reinos, vida, gloria y cielo.`,
+      `Alma, venid también vos
+a adorar tan alto nombre;
+veréis que este niño es hombre
+y mayorazgo de Dios.
+Y aunque pobre y pequeñuelo,
+le van Reyes a adorar,
+porque el niño puede dar
+reinos, vida, gloria y cielo.`
     ]
   }
 ]

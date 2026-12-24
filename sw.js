@@ -1,5 +1,5 @@
 const prefix='mi-novena-'+self.registration.scope+'-'
-const version=prefix+'11'
+const version=prefix+'12'
 const files=[
   "./",
   "index.html",

@@ -1,4 +1,4 @@
-// Versión del sitio, que sw.js comprueba al guardar: ?v=11
+// Versión del sitio, que sw.js comprueba al guardar: ?v=12
 const $ = id => document.getElementById(id)
 const steps = [
   ['inicio','Oración para todos los días'],
@@ -19,7 +19,7 @@ function novenaDay(){
 let current = novenaDay()
 // El 25 sigue en la última noche: muchas familias terminan después de medianoche o viven en otro huso horario.
 const today = () => current || (bogota().join()==='12,25' ? 9 : 1)
-let day, step, song=0, karaoke=false
+let day, step, song=0
 function setting(key,value){
   try {
     if(value===undefined) return localStorage.getItem(key)
@@ -76,7 +76,7 @@ function route(hash){
   return index<0?null:{day:+m[1],step:index}
 }
 const link=(d,s)=>'#dia-'+d+'-'+steps[s][0]
-const position=()=>({hash:link(day,step),y:scrollY,place:readingPlace(),song,karaoke})
+const position=()=>({hash:link(day,step),y:scrollY,place:readingPlace(),song:songs[song].name})
 function save(){
   const mark=position()
   place=mark.place
@@ -151,11 +151,10 @@ function reading(key){
   }
   if(key==='villancicos') return `
     ${history.state&&history.state.back?'<button id="back">← Volver a la lectura</button>':''}
-    <button id="choose" aria-controls="songs"><i style="--i:url(assets/music-2.svg)"></i>${songs.length} villancicos · ${songs.filter(s=>s.verses).length} con letra<i style="--i:url(assets/chevron-down.svg)"></i></button>
-    <div id="songs">${songs.map(({name,verses,link,video})=>`<button>${name}${verses?'':`<span>Sin letra${link?' · enlace externo':video?' · en video':''}</span>`}</button>`).join('')}</div>
+    <button id="choose" aria-controls="songs"><i style="--i:url(assets/music-2.svg)"></i>${songs.length} villancicos con letra y video<i style="--i:url(assets/chevron-down.svg)"></i></button>
+    <div id="songs">${songs.map(({name})=>`<button>${name}</button>`).join('')}</div>
     <h3 id="songName" tabindex="-1"></h3>
-    <div id="modes"><button id="normal">Escuchar</button><button id="karaoke">Karaoke · con letra</button></div>
-    <div id="player"></div><div id="lyrics"></div>
+    <div id="video"></div><div id="lyrics"></div>
     <div id="another"><button id="other">Elegir otro</button><button id="following"></button></div>`
   // Solo la oración a la Virgen María trae su propio cierre.
   const [text,end=cierre]=oraciones[{inicio:0,maria:1,jose:2,nino:3}[key]]
@@ -164,28 +163,24 @@ function reading(key){
     paragraphs(text)+'<blockquote><small>'+note+'</small>'+
     paragraphs(rest.join(' ').replace(/Amén\. /g,'Amén.\n\n'))+'</blockquote>'+(key==='nino'?cross:'')
 }
-function showSong(index,mode){
+function showSong(index){
   song=index
-  karaoke=mode
-  const {name,source,link,video,karaoke:alternate,verses=[],chorus,startChorus}=songs[song]
-  const id=karaoke?alternate:video
+  const {name,source,verses,chorus,startChorus}=songs[song]
   $('songName').textContent=name
   Array.from($('songs').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===song))
-  $('normal').setAttribute('aria-pressed',!karaoke)
-  $('karaoke').setAttribute('aria-pressed',karaoke)
   $('following').textContent='Siguiente: '+songs[(song+1)%songs.length].name
-  $('modes').hidden=$('player').hidden=!video
-  $('player').innerHTML=!video?'':navigator.onLine?
-    `<iframe title="${name}${karaoke?' con letra':''}" src="https://www.youtube-nocookie.com/embed/${id}?playsinline=1" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-     <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">Abrir en YouTube ↗</a>`:
-    '<small>Sin conexión. Los videos necesitan internet.</small>'
+  showVideo()
   const refrain=chorus?`<blockquote><small>Coro</small><p>${chorus}</p></blockquote>`:''
-  $('lyrics').innerHTML=(!video?'':`<small class="note">${verses.length?'Versión para cantar en familia. La grabación puede variar. En karaoke, sigue la letra del video.':'Aquí no está la letra. Síguela en el video de karaoke, que necesita internet.'}</small>`)+
-    (video||verses.length?'':'<p>Para cantar en familia, de memoria.</p>')+
-    (link?`<a target="_blank" rel="noopener noreferrer" href="${link}">Abrir en YouTube ↗</a><small class="note">Es un sitio externo: se abre en otra pestaña y necesita internet.</small>`:'')+
-    (startChorus?refrain:'')+verses.map((v,i)=>`<small>Estrofa ${i+1}</small><p>${v}</p>${refrain}`).join('')+
+  $('lyrics').innerHTML=(startChorus?refrain:'')+verses.map((v,i)=>`<small>Estrofa ${i+1}</small><p>${v}</p>${refrain}`).join('')+
     `<small class="note">Letra: ${source}</small>`
   save()
+}
+// Un enlace común: no se pide nada a YouTube hasta que alguien lo toca.
+function showVideo(){
+  const {video,channel,note='La grabación puede variar.'}=songs[song]
+  $('video').innerHTML=navigator.onLine?
+    `<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${video}">Ver el video en YouTube ↗</a><small class="note">Canal: ${channel}. Se abre en otra pestaña y necesita internet. ${note}</small>`:
+    '<small class="note">Sin conexión. El video necesita internet; la letra completa está aquí.</small>'
 }
 function showList(open){
   $('choose').setAttribute('aria-expanded',open)
@@ -198,7 +193,7 @@ function below(element){
 }
 function chooseSong(index){
   showList(false)
-  showSong(index,karaoke)
+  showSong(index)
   below($('songName'))
 }
 function render(initial=false,mark=null){
@@ -226,10 +221,10 @@ function render(initial=false,mark=null){
     $('choose').onclick=()=>showList($('songs').hidden)
     $('other').onclick=()=>{ showList(true); below($('choose')) }
     $('following').onclick=()=>chooseSong((song+1)%songs.length)
-    showList(!mark)
-    $('normal').onclick=()=>showSong(song,false)
-    $('karaoke').onclick=()=>showSong(song,true)
-    showSong(mark&&songs[mark.song]?mark.song:0,!!mark&&!!mark.karaoke)
+    // Lo guardado antes de la versión 12 trae un número de otra lista: entonces se elige de nuevo.
+    const chosen=mark?songs.findIndex(s=>s.name===mark.song):-1
+    showList(chosen<0)
+    showSong(Math.max(chosen,0))
   }
   $('actions').innerHTML=(step>0?'<button id="prev"><i style="--i:url(assets/arrow-left.svg)"></i>Anterior</button>':'')+
     `<button id="next">${step<6?'Siguiente paso':day<9?'Ir al día '+(day+1):'Volver al inicio'}<i style="--i:url(assets/arrow-right.svg)"></i></button>`
@@ -320,8 +315,7 @@ function connection(){
 }
 function networkChange(){
   connection()
-  // Un corte breve no debe reiniciar el video que ya está sonando.
-  if(step===6 && songs[song].video && navigator.onLine && !$('player').querySelector('iframe')) showSong(song,karaoke)
+  if(step===6) showVideo()
 }
 window.addEventListener('online',networkChange)
 window.addEventListener('offline',networkChange)

@@ -12,7 +12,7 @@ Guía de la Novena de Aguinaldos de Colombia para leer en familia del 16 al 24 d
 4. Si cambias recursos, incrementa la versión de caché en `sw.js`, pon el mismo número en cada `?v=` de `index.html`, `estilos.css` y `app.js`, y añade los archivos nuevos al listado.
 5. Prueba los nueve días en móvil y escritorio, el cambio de letra y el modo oscuro. Envía un pull request con una descripción de los cambios.
 
-GitHub Pages publica la raíz de main sin compilación. La página guarda las preferencias, el último paso, la canción y la posición de lectura en el navegador. Al abrir Villancicos se carga YouTube en modo de privacidad mejorada.
+GitHub Pages publica la raíz de main sin compilación. La página guarda las preferencias, el último paso, la canción y la posición de lectura en el navegador. Cada villancico trae su letra y un enlace a un video. No se pide nada a YouTube hasta que alguien toca el enlace.
 
 ## Créditos
 
@@ -23,4 +23,4 @@ Textos adaptados de «Novena de Navidad 2026 con links», sin la publicidad ni l
 
 Se sigue el orden de la familia: oración para todos los días, que empieza con la intención de cada persona en voz alta, consideración, san José, la Virgen María y el Niño Jesús. Después quedan los gozos y los villancicos opcionales. La oración a la Virgen María cierra con tres Avemarías; las demás, con un Padrenuestro, un Avemaría y un Gloria, que están una sola vez en `cierre` dentro de `lecturas.js`. Los enlaces numéricos antiguos se interpretan según el orden del PDF. Los nuevos usan el nombre de la sección.
 
-Tras la primera carga completa mediante HTTPS o localhost, las lecturas y las letras locales funcionan sin conexión. La pantalla completa y el bloqueo del apagado dependen del navegador. Las versiones de lectura pueden diferir de los arreglos musicales. Karaoke reproduce videos de YouTube con letra en pantalla, algunos con voz. WhatsApp abre un mensaje para que el lector elija si quiere enviarlo.
+Tras la primera carga completa mediante HTTPS o localhost, las lecturas y las letras locales funcionan sin conexión. La pantalla completa y el bloqueo del apagado dependen del navegador. Las versiones de lectura pueden diferir de los arreglos musicales. WhatsApp abre un mensaje para que el lector elija si quiere enviarlo.
