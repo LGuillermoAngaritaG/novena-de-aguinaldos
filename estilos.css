@@ -9,6 +9,7 @@ button{border:none;background:none;font:inherit;font-weight:600;cursor:pointer;j
 button:disabled{opacity:.45;cursor:default}
 button:hover:not(:disabled){background:var(--tint);color:var(--accent)}
 :focus-visible{outline:3px solid #da9737;outline-offset:2px}
+#title:focus{outline:none}
 i{display:block;width:19px;height:19px;background:currentColor;mask:var(--i) center/contain no-repeat;flex:none}
 .wrap{width:min(1110px,92%);margin:auto}
 header{background-repeat:no-repeat;height:clamp(336px,23.33vw,440px);background:#102947 url(assets/noche.webp) center bottom/cover;color:#fff9e9}
