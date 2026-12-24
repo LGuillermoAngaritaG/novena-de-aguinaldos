@@ -18,9 +18,28 @@ function setting(key,value){
     localStorage.setItem(key,value)
   } catch {}
 }
+// El párrafo que se lee bajo la barra y cuánto de él ya pasó. Sirve aunque cambie la letra o el ancho.
+function readingPlace(){
+  const top=$('tools').getBoundingClientRect().bottom
+  const blocks=Array.from($('content').children)
+  const index=blocks.findIndex(block=>block.getBoundingClientRect().bottom>top)
+  if(index<0) return null
+  const box=blocks[index].getBoundingClientRect()
+  return box.top>top&&index===0?null:{index,part:(top-box.top)/box.height}
+}
+function returnTo(place){
+  const block=$('content').children[place.index]
+  if(!block) return
+  const box=block.getBoundingClientRect()
+  const top=$('tools').offsetHeight
+  scrollTo(0,scrollY+box.top+place.part*box.height-top)
+}
+let place=null
 function resize(size){
   size=Math.min(38,Math.max(16,size))
+  const before=$('content').children.length?readingPlace():null
   $('content').style.fontSize=size+'px'
+  if(before) returnTo(before)
   $('less').disabled=size<=16
   $('more').disabled=size>=38
   setting('letra',size)
@@ -49,18 +68,27 @@ function route(hash){
   return index<0?null:{day:+m[1],step:index}
 }
 const link=(d,s)=>'#dia-'+d+'-'+steps[s][0]
-const position=()=>({hash:link(day,step),y:scrollY,song,karaoke})
+const position=()=>({hash:link(day,step),y:scrollY,place:readingPlace(),song,karaoke})
 function save(){
-  if(!$('resume').hidden) return
-  setting('lectura',JSON.stringify(position()))
+  const mark=position()
+  place=mark.place
+  try{history.replaceState({...history.state,mark},'')}catch{ /* Safari limita cuántas veces se guarda por minuto. */ }
+  if($('resume').hidden) setting('lectura',JSON.stringify(mark))
 }
 let timer
 window.addEventListener('scroll',()=>{
   clearTimeout(timer)
   timer=setTimeout(save,300)
 })
+let width=innerWidth
+window.addEventListener('resize',()=>{
+  if(innerWidth===width) return
+  width=innerWidth
+  if(place) returnTo(place)
+})
 window.addEventListener('pagehide',save)
 function go(d,s,back=null){
+  save()
   history.pushState({back},'',link(d,s))
   render()
 }
@@ -77,11 +105,18 @@ function offerResume(){
   let mark
   try{mark=JSON.parse(setting('lectura'))}catch{return}
   const target=route(mark?.hash)
-  if(!target || (target.day===today && target.step===0 && !mark.y)) return
+  if(!target) return
+  if(target.day===today && target.step===0) return mark.y&&goTo(mark)
   $('resume').hidden=false
   $('continue').textContent='Continuar · Día '+target.day+' · '+steps[target.step][1]
   $('continue').onclick=()=>restore(mark)
   $('dismiss').onclick=()=>{ $('resume').hidden=true; save() }
+}
+
+function goTo(mark){
+  const move=()=>mark.place?returnTo(mark.place):scrollTo(0,mark.y)
+  move()
+  document.fonts.ready.then(move)
 }
 
 const paragraphs=t=>t.replaceAll('\n\nAmén.', ' Amén.').split('\n\n').map(p=>`<p>${p}</p>`).join('')
@@ -163,20 +198,16 @@ function render(initial=false,mark=null){
   if(initial&&!location.hash) offerResume()
   else {
     $('title').focus({preventScroll:true})
-    if(mark) {
-      scrollTo(0,mark.y)
-      if(initial) document.fonts.ready.then(()=>scrollTo(0,mark.y))
-    }
+    if(mark) goTo(mark)
     else (document.body.classList.contains('focus')?$('reader'):$('days')).scrollIntoView()
     save()
   }
 }
 history.scrollRestoration='manual'
-window.onpopstate=()=>render()
+window.onpopstate=()=>render(false,history.state?.mark)
 let saved
 try{saved=JSON.parse(setting('lectura'))}catch{}
-const reload=performance.getEntriesByType('navigation')[0]?.type==='reload'
-render(true,reload && saved?.hash===location.hash?saved:null)
+render(true,saved?.hash===location.hash?saved:null)
 
 function focusMode(on){
   const offset=$('reader').getBoundingClientRect().top
