@@ -1,5 +1,5 @@
 const prefix='mi-novena-'+self.registration.scope+'-'
-const version=prefix+'1'
+const version=prefix+'2'
 const files=[
   "./",
   "index.html",
@@ -26,8 +26,9 @@ const files=[
   "assets/sun.svg",
   "assets/x.svg"
 ]
+// «reload» evita guardar una mezcla de archivos viejos y nuevos tras publicar.
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(version).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting()))
+  event.waitUntil(caches.open(version).then(cache=>cache.addAll(files.map(file=>new Request(file,{cache:'reload'})))).then(()=>self.skipWaiting()))
 })
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
