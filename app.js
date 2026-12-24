@@ -1,3 +1,4 @@
+// Versión del sitio, que sw.js comprueba al guardar: ?v=6
 const $ = id => document.getElementById(id)
 const steps = [
   ['inicio','Oración para todos los días'],
@@ -10,12 +11,14 @@ const steps = [
 ]
 const oldSteps = ['inicio','consideracion','maria','jose','nino','gozos','villancicos']
 // Día de la novena según la hora de Bogotá, o 0 fuera del 16 al 24 de diciembre.
+const bogota = () => new Intl.DateTimeFormat('en-US',{timeZone:'America/Bogota',month:'numeric',day:'numeric'}).format().split('/').map(Number)
 function novenaDay(){
-  const [month,date] = new Intl.DateTimeFormat('en-US',{timeZone:'America/Bogota',month:'numeric',day:'numeric'}).format().split('/').map(Number)
+  const [month,date] = bogota()
   return month===12 && date>=16 && date<=24 ? date-15 : 0
 }
 let current = novenaDay()
-const today = () => current || 1
+// El 25 sigue en la última noche: muchas familias terminan después de medianoche o viven en otro huso horario.
+const today = () => current || (bogota().join()==='12,25' ? 9 : 1)
 let day, step, song=0, karaoke=false
 function setting(key,value){
   try {
@@ -25,7 +28,7 @@ function setting(key,value){
 }
 // El párrafo que se lee bajo la barra y cuánto de él ya pasó. Sirve aunque cambie la letra o el ancho.
 function readingPlace(){
-  const top=$('tools').getBoundingClientRect().bottom
+  const top=document.querySelector('.tools').getBoundingClientRect().bottom
   const blocks=Array.from($('content').children)
   const index=blocks.findIndex(block=>block.getBoundingClientRect().bottom>top)
   if(index<0) return null
@@ -36,7 +39,7 @@ function returnTo(place){
   const block=$('content').children[place.index]
   if(!block) return
   const box=block.getBoundingClientRect()
-  const top=$('tools').offsetHeight
+  const top=document.querySelector('.tools').offsetHeight
   scrollTo(0,scrollY+box.top+place.part*box.height-top)
 }
 let place=null
@@ -100,7 +103,7 @@ function go(d,s,back=null){
   render()
 }
 function restore(mark){
-  if(!route(mark?.hash)) return
+  if(!route(mark&&mark.hash)) return
   history.pushState(null,'',mark.hash)
   render(false,mark)
 }
@@ -111,7 +114,7 @@ $('sing').onclick=$('music').onclick=()=>{
 function offerResume(){
   let mark
   try{mark=JSON.parse(setting('lectura'))}catch{return}
-  const target=route(mark?.hash)
+  const target=route(mark&&mark.hash)
   if(!target) return
   if(target.day===today() && target.step===0) return mark.y&&goTo(mark)
   if(target.day<today() && target.step>=5) return
@@ -135,7 +138,7 @@ function goTo(mark){
   document.fonts.ready.then(move)
 }
 
-const paragraphs=t=>t.replaceAll('\n\nAmén.', ' Amén.').split('\n\n').map(p=>`<p>${p}</p>`).join('')
+const paragraphs=t=>t.replace(/\n\nAmén\./g, ' Amén.').split('\n\n').map(p=>`<p>${p}</p>`).join('')
 const cross='<blockquote><small>Todos · Señal de la cruz</small>En el nombre del Padre, del Hijo y del Espíritu Santo. Amén.</blockquote>'
 function reading(key){
   const {dias,oraciones,gozos}=lecturas
@@ -145,7 +148,7 @@ function reading(key){
     return response+gozos.map((g,i)=>`<small>Guía · ${i+1} de ${gozos.length}</small><p>${g}</p>`+(i<gozos.length-1?response:'')).join('')
   }
   if(key==='villancicos') return `
-    ${history.state?.back?'<button id="back">← Volver a la lectura</button>':''}
+    ${history.state&&history.state.back?'<button id="back">← Volver a la lectura</button>':''}
     <div id="songs">${songs.map(({name})=>`<button>${name}</button>`).join('')}</div>
     <h3 id="songName" aria-live="polite"></h3>
     <div id="modes"><button id="normal">Escuchar</button><button id="karaoke">Karaoke · con letra</button></div>
@@ -154,7 +157,7 @@ function reading(key){
   if(key==='nino') return '<blockquote>Presenta en silencio la gracia que más necesitas.</blockquote>'+paragraphs(text)+cross
   const [note,...rest]=end.split('\n\n')
   return (key==='inicio'?cross:'')+paragraphs(text)+'<blockquote><small>'+note+'</small>'+
-    paragraphs(rest.join(' ').replaceAll('Amén. ','Amén.\n\n'))+'</blockquote>'
+    paragraphs(rest.join(' ').replace(/Amén\. /g,'Amén.\n\n'))+'</blockquote>'
 }
 function showSong(index,mode){
   song=index
@@ -204,7 +207,7 @@ function render(initial=false,mark=null){
     Array.from($('songs').children).forEach((b,i)=>b.onclick=()=>showSong(i,karaoke))
     $('normal').onclick=()=>showSong(song,false)
     $('karaoke').onclick=()=>showSong(song,true)
-    showSong(Number.isInteger(mark?.song)&&songs[mark.song]?mark.song:0,!!mark?.karaoke)
+    showSong(mark&&songs[mark.song]?mark.song:0,!!mark&&!!mark.karaoke)
   }
   $('actions').innerHTML=(step>0?'<button id="prev"><i style="--i:url(assets/arrow-left.svg)"></i>Anterior</button>':'')+
     `<button id="next">${step<6?'Siguiente paso':day<9?'Ir al día '+(day+1):'Volver al inicio'}<i style="--i:url(assets/arrow-right.svg)"></i></button>`
@@ -222,12 +225,12 @@ function render(initial=false,mark=null){
   }
 }
 history.scrollRestoration='manual'
-window.onpopstate=()=>render(false,history.state?.mark)
+window.onpopstate=()=>render(false,history.state&&history.state.mark)
 // La marca que deja la actualización no debe quedar en los enlaces que se comparten.
 if(location.search.includes('nueva=')) history.replaceState(history.state,'',location.pathname+location.hash)
 let saved
 try{saved=JSON.parse(setting('lectura'))}catch{}
-render(true,saved?.hash===location.hash?saved:null)
+render(true,saved&&saved.hash===location.hash?saved:null)
 
 function focusMode(on){
   const offset=$('reader').getBoundingClientRect().top
@@ -240,7 +243,7 @@ $('full').onclick=async()=>{
   const on=!document.body.classList.contains('focus')
   focusMode(on)
   try{
-    if(on) await document.documentElement.requestFullscreen?.()
+    if(on) await document.documentElement.requestFullscreen()
     else if(document.fullscreenElement) await document.exitFullscreen()
   }catch{ /* El modo de lectura también funciona sin pantalla completa nativa. */ }
 }
@@ -257,7 +260,7 @@ function showAwake(){
 }
 async function updateWake(){
   clearTimeout(idle)
-  idle=setTimeout(()=>wake?.release(),30*60*1000)
+  idle=setTimeout(()=>{ if(wake) wake.release() },30*60*1000)
   if(!keepAwake || document.hidden || wake || asking) return
   asking=true
   try{

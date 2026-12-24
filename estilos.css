@@ -1,3 +1,4 @@
+/* ?v=6 */
 @font-face{font-family:Lora;src:url(assets/lora.woff2);font-display:swap}
 @font-face{font-family:DM;src:url(assets/dm-sans.woff2);font-display:swap}
 *{box-sizing:border-box}
@@ -10,7 +11,7 @@ button:disabled{opacity:.45;cursor:default}
 button:hover:not(:disabled){background:var(--tint);color:var(--accent)}
 :focus-visible{outline:3px solid #da9737;outline-offset:2px}
 #title:focus{outline:none}
-i{display:block;width:19px;height:19px;background:currentColor;mask:var(--i) center/contain no-repeat;flex:none}
+i{display:block;width:19px;height:19px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;flex:none}
 .wrap{width:min(1110px,92%);margin:auto}
 header{background-repeat:no-repeat;height:clamp(336px,23.33vw,440px);background:#102947 url(assets/noche.webp) center bottom/cover;color:#fff9e9}
 .bar{height:76px;gap:30px;border-bottom:1px solid #ffffff26}

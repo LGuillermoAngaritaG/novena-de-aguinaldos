@@ -1,5 +1,5 @@
 const prefix='mi-novena-'+self.registration.scope+'-'
-const version=prefix+'5'
+const version=prefix+'6'
 const files=[
   "./",
   "index.html",
@@ -29,7 +29,18 @@ const files=[
 // «reload» evita guardar una mezcla de archivos viejos y nuevos tras publicar.
 const born=Date.now()
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(version).then(cache=>cache.addAll(files.map(file=>new Request(file,{cache:'reload'})))).then(()=>self.skipWaiting()))
+  event.waitUntil((async()=>{
+    const cache=await caches.open(version)
+    await cache.addAll(files.map(file=>new Request(file,{cache:'reload'})))
+    // Recién publicado, GitHub puede entregar todavía algún archivo viejo. Entonces sigue la copia anterior y se intenta la próxima vez.
+    for(const file of ['./','index.html','estilos.css','app.js']){
+      const text=await (await cache.match(file)).text()
+      if(text.includes('?v='+version.slice(prefix.length))) continue
+      await caches.delete(version)
+      throw new Error('Archivo de otra versión: '+file)
+    }
+    await self.skipWaiting()
+  })())
 })
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{

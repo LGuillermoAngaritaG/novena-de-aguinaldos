@@ -8,13 +8,13 @@ import * as playwright from 'playwright'
 
 const root=resolve(process.env.SITIO||'.')
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.png':'image/png','.webmanifest':'application/manifest+json'}
-let older=false
+let older=false, late
 const serve=()=>createServer((request,response)=>{
   let path=new URL(request.url,'http://x').pathname
   if(path.endsWith('/')) path+='index.html'
   if(!existsSync(root+path)) return response.writeHead(404).end()
   let body=readFileSync(root+path)
-  if(older&&/sw\.js|index\.html/.test(path)) body=String(body).replace(/(prefix\+'|\?v=)\d+/g,'$10')
+  if(older&&/\.(html|css|js)$/.test(path)||late&&late.test(path)) body=String(body).replace(/(prefix\+'|\?v=)\d+/g,'$10')
   response.writeHead(200,{'content-type':types[extname(path)]||'text/plain','cache-control':'max-age=600'}).end(body)
 })
 let browser, server, url
@@ -162,7 +162,7 @@ test('al día siguiente no se ofrece volver a los villancicos de ayer',async t=>
   assert.match(await page.textContent('#progress'),/Día 9/)
   assert.equal(await page.isVisible('#resume'),false)
 })
-for(const [now,day] of [['2026-12-15T20:00:00-05:00',1],['2026-12-16T00:01:00-05:00',1],['2026-12-23T23:59:00-05:00',8],['2026-12-24T00:01:00-05:00',9],['2026-12-25T08:00:00-05:00',1]])
+for(const [now,day] of [['2026-12-15T20:00:00-05:00',1],['2026-12-16T00:01:00-05:00',1],['2026-12-23T23:59:00-05:00',8],['2026-12-24T00:01:00-05:00',9],['2026-12-25T00:05:00-05:00',9],['2026-12-25T08:00:00-05:00',9],['2026-12-26T00:01:00-05:00',1]])
   test('día inicial: '+now,async t=>{
     const page=await open(t,'',{now})
     assert.match(await page.textContent('#progress'),new RegExp('Día '+day))
@@ -181,11 +181,26 @@ test('el aviso del día de hoy no impide guardar el lugar en otro día',async t=
   await readTo(page,5)
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.lectura).place.index),5)
 })
+test('quien reza a medianoche no pierde el lugar aunque el celular cierre la página',async t=>{
+  const page=await open(t,'',{now:'2026-12-24T23:55:00-05:00'})
+  await readTo(page,2)
+  await page.goto('about:blank')
+  await page.clock.setSystemTime(new Date('2026-12-25T00:06:00-05:00'))
+  await page.goto(url)
+  await page.waitForTimeout(100)
+  assert.match(await page.textContent('#progress'),/Día 9/)
+  assert.equal(await top(page),2)
+})
+test('un celular viejo entiende el código',()=>{
+  // Safari 11.1 y Chrome 66 no conocen «?.», «??» ni replaceAll: la página quedaría sin oraciones.
+  for(const file of ['app.js','lecturas.js','canciones.js','sw.js']) assert.doesNotMatch(readFileSync(root+'/'+file,'utf8'),/\?\.[a-zA-Z([]|\?\?|replaceAll/,file)
+})
 test('la versión de los enlaces y la de la copia sin conexión son la misma',()=>{
   const version=readFileSync(root+'/sw.js','utf8').match(/prefix\+'(\d+)'/)[1]
   const links=[...readFileSync(root+'/index.html','utf8').matchAll(/(?:src|href)="[^"]+\.(?:js|css)([^"]*)"/g)].map(m=>m[1])
   assert.ok(links.length===4)
   for(const link of links) assert.equal(link,'?v='+version)
+  for(const file of ['app.js','estilos.css']) assert.ok(readFileSync(root+'/'+file,'utf8').includes('?v='+version),file)
 })
 test('después de publicar basta abrir una vez para ver la versión nueva',async t=>{
   older=true
@@ -204,4 +219,27 @@ test('después de publicar basta abrir una vez para ver la versión nueva',async
   await page.waitForFunction(()=>document.head.innerHTML.includes('app.js?v=')&&!document.head.innerHTML.includes('app.js?v=0"'),null,{timeout:15000})
   await page.waitForFunction(()=>document.querySelector('#title')?.textContent)
   assert.equal(page.url(),url+'#dia-9-gozos')
+})
+test('si llega un archivo viejo recién publicado, no se guarda la mezcla',async t=>{
+  t.after(()=>{ older=false; late=null })
+  for(const file of [/index\.html$/,/app\.js$/,/estilos\.css$/]){
+    older=true
+    const context=await browser.newContext()
+    t.after(()=>context.close())
+    const page=await context.newPage()
+    await page.goto(url+'#dia-9-inicio')
+    await page.waitForFunction(()=>navigator.serviceWorker.controller)
+    older=false
+    late=file
+    await page.reload()
+    await page.waitForTimeout(1500)
+    const versions=()=>page.evaluate(async()=>[...new Set(await Promise.all(['./','estilos.css','app.js'].map(async f=>(await (await fetch(f)).text()).match(/\?v=(\d+)/)[1])))])
+    assert.deepEqual(await versions(),['0'],String(file))
+    late=null
+    await page.reload()
+    await page.waitForTimeout(1500)
+    const now=await versions()
+    assert.equal(now.length,1)
+    assert.notEqual(now[0],'0')
+  }
 })
