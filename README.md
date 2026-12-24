@@ -21,6 +21,6 @@ Textos adaptados de «Novena de Navidad 2026 con links», sin la publicidad ni l
 
 ## Lectura y música
 
-Se sigue el orden de la familia: oración para todos los días, que empieza con la intención de cada persona en voz alta, consideración, san José, la Virgen María y el Niño Jesús. Después quedan los gozos y los villancicos opcionales. La oración a la Virgen María cierra con tres Avemarías; las demás, con un Padrenuestro, un Avemaría y un Gloria, que están una sola vez en `cierre` dentro de `lecturas.js`. Los enlaces numéricos antiguos se interpretan según el orden del PDF. Los nuevos usan el nombre de la sección.
+Se sigue el orden de la familia: oración para todos los días, que empieza con la intención de cada persona en voz alta, consideración, la Virgen María, san José y el Niño Jesús. Después quedan los gozos y los villancicos opcionales. La oración a la Virgen María cierra con tres Avemarías; las demás, con un Padrenuestro, un Avemaría y un Gloria, que están una sola vez en `cierre` dentro de `lecturas.js`. Los enlaces numéricos antiguos se interpretan según el orden del PDF. Los nuevos usan el nombre de la sección.
 
 Tras la primera carga completa mediante HTTPS o localhost, las lecturas y las letras locales funcionan sin conexión. La pantalla completa y el bloqueo del apagado dependen del navegador. Las versiones de lectura pueden diferir de los arreglos musicales. WhatsApp abre un mensaje para que el lector elija si quiere enviarlo.

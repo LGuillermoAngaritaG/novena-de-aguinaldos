@@ -1,10 +1,10 @@
-// Versión del sitio, que sw.js comprueba al guardar: ?v=12
+// Versión del sitio, que sw.js comprueba al guardar: ?v=13
 const $ = id => document.getElementById(id)
 const steps = [
   ['inicio','Oración para todos los días'],
   ['consideracion','Consideración del día'],
-  ['jose','Oración a San José'],
   ['maria','Oración a la Virgen María'],
+  ['jose','Oración a San José'],
   ['nino','Oración al Niño Jesús'],
   ['gozos','Gozos navideños'],
   ['villancicos','Villancicos']

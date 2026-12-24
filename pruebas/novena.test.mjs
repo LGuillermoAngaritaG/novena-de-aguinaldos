@@ -73,7 +73,7 @@ test('la copia sin conexión incluye todos los archivos del sitio',()=>{
 })
 test('los nueve días y los siete pasos se muestran sin errores',async t=>{
   const page=await open(t)
-  for(let day=1;day<=9;day++) for(const step of ['inicio','consideracion','jose','maria','nino','gozos','villancicos']){
+  for(let day=1;day<=9;day++) for(const step of ['inicio','consideracion','maria','jose','nino','gozos','villancicos']){
     await page.evaluate(hash=>{ location.hash=hash },`dia-${day}-${step}`)
     await page.waitForFunction(d=>document.querySelector('#progress').textContent.includes('Día '+d),day)
     assert.ok((await page.textContent('#content')).length>100)
@@ -86,15 +86,15 @@ for(let day=1;day<=9;day++) test('el orden de la familia, con sus cierres y sin 
   const count=(text,part)=>text.split(part).length-1
   const closing=/Rezar un Padrenuestro, un Avemaría y un Gloria\.\s*Padre nuestro, que estás[^]*Amén\.\s*Dios te salve, María[^]*Amén\.\s*Gloria al Padre, y al Hijo, y al Espíritu Santo\.[^]*Amén\./
   const theme=await page.evaluate(d=>lecturas.dias[d-1].titulo,day)
-  const titles=['Oración para todos los días','Lectura · Consideración del día '+theme,'Oración a San José','Oración a la Virgen María','Oración al Niño Jesús','Gozos navideños','Villancicos']
+  const titles=['Oración para todos los días','Lectura · Consideración del día '+theme,'Oración a la Virgen María','Oración a San José','Oración al Niño Jesús','Gozos navideños','Villancicos']
   for(let step=1;step<=7;step++){
     assert.equal(await page.textContent('#progress'),`Día ${day}  ·  Paso ${step} de 7`)
     assert.equal(await page.textContent('#title'),titles[step-1])
     const text=await page.innerText('#content')
     const prayers=[count(text,'Padre nuestro, que'),count(text,'Dios te salve, María'),count(text,'Gloria al Padre, y al Hijo')]
-    assert.deepEqual(prayers,[1,3,5].includes(step)?[1,1,1]:step===4?[0,1,0]:[0,0,0])
-    if([1,3,5].includes(step)) assert.match(text,closing)
-    if(step===4) assert.match(text,/Rezar tres veces el Avemaría/)
+    assert.deepEqual(prayers,[1,4,5].includes(step)?[1,1,1]:step===3?[0,1,0]:[0,0,0])
+    if([1,4,5].includes(step)) assert.match(text,closing)
+    if(step===3) assert.match(text,/Rezar tres veces el Avemaría/)
     assert.equal(count(text,'por quién o por qué ofrece la novena de hoy'),step===1?1:0)
     if(step===1) assert.match(text,/^Todos · Intención\s+Antes de empezar, cada persona dice en voz alta/)
     assert.equal(await page.locator('main :is(input,textarea,[contenteditable])').count(),0)
@@ -128,7 +128,7 @@ test('al terminar un día sigue el próximo, y el día 9 no vuelve al día 1',as
 })
 test('una lectura guardada con el orden anterior abre la misma oración',async t=>{
   const page=await open(t,'#dia-9-inicio')
-  for(const [slug,name,step] of [['maria','Oración a la Virgen María',4],['jose','Oración a San José',3],['consideracion','Consideración del día',2],['nino','Oración al Niño Jesús',5]]){
+  for(const [slug,name,step] of [['maria','Oración a la Virgen María',3],['jose','Oración a San José',4],['consideracion','Consideración del día',2],['nino','Oración al Niño Jesús',5]]){
     await page.goto('about:blank')
     await page.goto(url+'LICENSE')
     await page.evaluate(slug=>localStorage.setItem('lectura',JSON.stringify({hash:'#dia-9-'+slug,y:0,place:null,song:0,karaoke:false})),slug)
@@ -253,7 +253,7 @@ test('los enlaces numéricos antiguos conservan su destino',async t=>{
   const page=await open(t,'#dia-3-paso-2')
   assert.match(await page.textContent('#title'),/La humanidad del Niño Jesús$/)
 })
-const pictures=['inicio','consideracion','jose','maria','nino','gozos','villancicos']
+const pictures=['inicio','consideracion','maria','jose','nino','gozos','villancicos']
 // La imagen que se ve de las dos, ya cargada, y si queda después de los botones.
 const picture=async page=>{
   const seen=page.locator('#side:visible,#scene:visible')
