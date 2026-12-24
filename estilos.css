@@ -116,7 +116,7 @@ blockquote{padding:.6em}
 #share:hover,.controls [aria-pressed=true],#modes [aria-pressed=true],#resume,#back,#lyrics button{background:var(--tint);color:var(--accent)}
 #full i{--i:url(assets/maximize.svg)}
 .focus #full i{--i:url(assets/minimize.svg)}
-#resume{margin-top:16px;justify-content:space-between;border-radius:14px;padding:4px 10px}
+#resume{position:fixed;z-index:3;bottom:14px;left:50%;transform:translateX(-50%);width:min(560px,94%);justify-content:space-between;border-radius:14px;padding:6px 10px;border:1px solid var(--accent);box-shadow:0 6px 22px #0003}
 #continue{text-align:left;padding:4px 10px}
 #dismiss{font-size:24px;flex:none}
 #notice,#connection{display:block;font:500 14px DM;color:var(--accent)}

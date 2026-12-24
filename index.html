@@ -11,6 +11,13 @@
 <script defer src="app.js"></script>
 </head>
 <body>
+<script>
+// «oscuro» es la preferencia de la primera versión.
+try{
+  const theme=localStorage.getItem('tema')||(localStorage.getItem('oscuro')==='true'?'oscuro':'')
+  document.body.classList.toggle('dark',theme?theme==='oscuro':matchMedia('(prefers-color-scheme: dark)').matches)
+}catch{}
+</script>
 <header>
 <div class="wrap">
 <div class="bar">
@@ -67,7 +74,7 @@
 <li>Si lo desean, canten un villancico. También pueden cantar al comienzo o durante la consideración.</li>
 </ol>
 <p>Seguimos el <a href="https://www.cec.org.co/node/16379" target="_blank" rel="noopener">orden de la Conferencia Episcopal de Colombia</a>. Las lecturas proceden de la novena familiar de 2026.</p>
-<p>Usa A− y A+ para ajustar la letra. El botón de compartir abre WhatsApp con el enlace del día. Toca el sol para mantener la pantalla encendida y las cuatro esquinas para leer a pantalla completa.</p>
+<p>Usa A− y A+ para ajustar la letra. El botón de compartir abre WhatsApp con el enlace del día. La pantalla queda encendida mientras leen; toca el sol si prefieres que se apague. Las cuatro esquinas sirven para leer a pantalla completa.</p>
 <p>Este navegador recuerda el último paso. Cuando veas «Lecturas disponibles sin conexión», podrás volver sin internet. Los videos y WhatsApp requieren conexión.</p>
 </dialog>
 </body></html>

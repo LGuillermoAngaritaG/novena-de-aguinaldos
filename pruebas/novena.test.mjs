@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {extname,resolve} from 'node:path'
-import {chromium} from 'playwright'
+import * as playwright from 'playwright'
 
 const root=resolve(process.env.SITIO||'.')
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.png':'image/png','.webmanifest':'application/manifest+json'}
@@ -19,7 +19,7 @@ before(async()=>{
   server=serve()
   await new Promise(done=>server.listen(0,done))
   url=`http://localhost:${server.address().port}/`
-  browser=await chromium.launch()
+  browser=await playwright[process.env.NAVEGADOR||'chromium'].launch()
 })
 after(async()=>{
   await browser.close()
@@ -121,4 +121,60 @@ test('al abrir sin enlace se ofrece continuar donde iba',async t=>{
   await page.goto(url)
   await page.click('#continue')
   assert.equal(await top(page),8)
+})
+test('la pantalla queda encendida sin tocar nada y se puede apagar',async t=>{
+  const page=await open(t,'#dia-9-inicio')
+  await page.waitForFunction(()=>locks.length===1)
+  await page.click('#awake')
+  await page.waitForFunction(()=>locks.length===0)
+  await page.reload()
+  await page.clock.runFor(1000)
+  assert.equal(await page.evaluate(()=>locks.length),0)
+})
+test('sin lectura por media hora la pantalla se puede apagar, y al tocar vuelve',async t=>{
+  const page=await open(t,'#dia-9-inicio')
+  await page.waitForFunction(()=>locks.length===1)
+  await page.clock.runFor(31*60*1000)
+  assert.equal(await page.evaluate(()=>locks.length),0)
+  await page.click('#title')
+  await page.waitForFunction(()=>locks.length===1)
+})
+test('una pestaña abierta desde ayer ofrece ir al día de hoy',async t=>{
+  const page=await open(t,'#dia-8-villancicos',{now:'2026-12-23T21:00:00-05:00'})
+  assert.equal(await page.isVisible('#resume'),false)
+  await page.clock.setSystemTime(new Date('2026-12-24T18:30:00-05:00'))
+  await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))
+  await page.click('#continue')
+  assert.match(await page.textContent('#progress'),/Día 9/)
+})
+test('un enlace de ayer avisa cuál es el día de hoy',async t=>{
+  const page=await open(t,'#dia-8-inicio')
+  assert.match(await page.textContent('#continue'),/día 9/)
+})
+test('al día siguiente no se ofrece volver a los villancicos de ayer',async t=>{
+  const page=await open(t,'#dia-8-villancicos',{now:'2026-12-23T21:00:00-05:00'})
+  await page.goto('about:blank')
+  await page.clock.setSystemTime(new Date('2026-12-24T18:30:00-05:00'))
+  await page.goto(url)
+  assert.match(await page.textContent('#progress'),/Día 9/)
+  assert.equal(await page.isVisible('#resume'),false)
+})
+for(const [now,day] of [['2026-12-15T20:00:00-05:00',1],['2026-12-16T00:01:00-05:00',1],['2026-12-23T23:59:00-05:00',8],['2026-12-24T00:01:00-05:00',9],['2026-12-25T08:00:00-05:00',1]])
+  test('día inicial: '+now,async t=>{
+    const page=await open(t,'',{now})
+    assert.match(await page.textContent('#progress'),new RegExp('Día '+day))
+  })
+test('el modo oscuro sigue al celular hasta que la persona elige',async t=>{
+  const page=await open(t,'',{colorScheme:'dark'})
+  const dark=()=>page.evaluate(()=>document.body.classList.contains('dark'))
+  assert.equal(await dark(),true)
+  await page.click('#theme')
+  await page.reload()
+  assert.equal(await dark(),false)
+})
+test('el aviso del día de hoy no impide guardar el lugar en otro día',async t=>{
+  const page=await open(t,'#dia-8-consideracion')
+  assert.equal(await page.isVisible('#resume'),true)
+  await readTo(page,5)
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.lectura).place.index),5)
 })

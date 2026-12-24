@@ -9,8 +9,13 @@ const steps = [
   ['villancicos','Villancicos']
 ]
 const oldSteps = ['inicio','consideracion','maria','jose','nino','gozos','villancicos']
-const [month,date] = new Intl.DateTimeFormat('en-US',{timeZone:'America/Bogota',month:'numeric',day:'numeric'}).format().split('/').map(Number)
-const today = month===12 && date>=16 && date<=24 ? date-15 : 1
+// Día de la novena según la hora de Bogotá, o 0 fuera del 16 al 24 de diciembre.
+function novenaDay(){
+  const [month,date] = new Intl.DateTimeFormat('en-US',{timeZone:'America/Bogota',month:'numeric',day:'numeric'}).format().split('/').map(Number)
+  return month===12 && date>=16 && date<=24 ? date-15 : 0
+}
+let current = novenaDay()
+const today = () => current || 1
 let day, step, song=0, karaoke=false
 function setting(key,value){
   try {
@@ -47,13 +52,13 @@ function resize(size){
 resize(Number(setting('letra'))||22)
 $('less').onclick=()=>resize(parseInt($('content').style.fontSize)-2)
 $('more').onclick=()=>resize(parseInt($('content').style.fontSize)+2)
-function theme(dark){
-  document.body.classList.toggle('dark',dark)
-  $('theme').setAttribute('aria-pressed',dark)
-  setting('oscuro',dark)
+// El cuerpo ya llega claro u oscuro desde index.html, para que no destelle de noche.
+const dark=()=>document.body.classList.contains('dark')
+$('theme').setAttribute('aria-pressed',dark())
+$('theme').onclick=()=>{
+  $('theme').setAttribute('aria-pressed',document.body.classList.toggle('dark'))
+  setting('tema',dark()?'oscuro':'claro')
 }
-theme(setting('oscuro')==='true')
-$('theme').onclick=()=>theme(!document.body.classList.contains('dark'))
 $('help').onclick=()=>document.querySelector('dialog').showModal()
 $('close').onclick=()=>document.querySelector('dialog').close()
 $('toggle').onclick=()=>$('toggle').setAttribute('aria-expanded',$('toggle').getAttribute('aria-expanded')!=='true')
@@ -73,8 +78,10 @@ function save(){
   const mark=position()
   place=mark.place
   try{history.replaceState({...history.state,mark},'')}catch{ /* Safari limita cuántas veces se guarda por minuto. */ }
-  if($('resume').hidden) setting('lectura',JSON.stringify(mark))
+  if(!unanswered) setting('lectura',JSON.stringify(mark))
 }
+// Mientras se ofrece continuar, no se pisa la lectura guardada.
+let unanswered=false
 let timer
 window.addEventListener('scroll',()=>{
   clearTimeout(timer)
@@ -106,11 +113,20 @@ function offerResume(){
   try{mark=JSON.parse(setting('lectura'))}catch{return}
   const target=route(mark?.hash)
   if(!target) return
-  if(target.day===today && target.step===0) return mark.y&&goTo(mark)
+  if(target.day===today() && target.step===0) return mark.y&&goTo(mark)
+  if(target.day<today() && target.step>=5) return
+  offer('Continuar · Día '+target.day+' · '+steps[target.step][1],()=>restore(mark))
+  unanswered=true
+}
+function offer(text,action){
   $('resume').hidden=false
-  $('continue').textContent='Continuar · Día '+target.day+' · '+steps[target.step][1]
-  $('continue').onclick=()=>restore(mark)
-  $('dismiss').onclick=()=>{ $('resume').hidden=true; save() }
+  $('continue').textContent=text
+  $('continue').onclick=action
+  $('dismiss').onclick=()=>{ $('resume').hidden=true; unanswered=false; save() }
+}
+function offerToday(){
+  if(!current || day===current) return
+  offer('Hoy es '+(current+15)+' de diciembre · Ir al día '+current,()=>go(current,0))
 }
 
 function goTo(mark){
@@ -167,12 +183,13 @@ function showSong(index,mode){
   save()
 }
 function render(initial=false,mark=null){
-  const target=route(location.hash) || {day:today,step:0}
+  const target=route(location.hash) || {day:today(),step:0}
   day=target.day
   step=target.step
   const [key,label]=steps[step]
   $('sing').hidden=step===6
   $('resume').hidden=true
+  unanswered=false
   $('toggle').setAttribute('aria-expanded','false')
   $('days').innerHTML=lecturas.dias.map((_,i)=>`<button aria-current="${day===i+1?'date':'false'}">Día ${i+1}<span>${16+i} dic</span></button>`).join('')
   Array.from($('days').children).forEach((b,i)=>b.onclick=()=>go(i+1,key==='consideracion'?step:0))
@@ -201,6 +218,7 @@ function render(initial=false,mark=null){
     if(mark) goTo(mark)
     else (document.body.classList.contains('focus')?$('reader'):$('days')).scrollIntoView()
     save()
+    if(initial) offerToday()
   }
 }
 history.scrollRestoration='manual'
@@ -231,36 +249,43 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.body.classList.contains('focus')) focusMode(false)
 })
 
-let wake, keepAwake=false
+let wake, asking=false, keepAwake=setting('pantalla')!=='no', idle
+function showAwake(){
+  $('awake').setAttribute('aria-pressed',!!wake)
+}
 async function updateWake(){
-  if(!keepAwake || document.hidden || wake) return
+  clearTimeout(idle)
+  idle=setTimeout(()=>wake?.release(),30*60*1000)
+  if(!keepAwake || document.hidden || wake || asking) return
+  asking=true
   try{
     wake=await navigator.wakeLock.request('screen')
     wake.addEventListener('release',()=>{
       wake=null
-      $('awake').setAttribute('aria-pressed',false)
-      if(keepAwake) $('notice').textContent='La pantalla puede apagarse.'
+      showAwake()
     },{once:true})
-    $('awake').setAttribute('aria-pressed',true)
-    $('notice').textContent='Pantalla encendida durante la lectura.'
-  }catch{
-    keepAwake=false
-    $('notice').textContent='El dispositivo no permite mantener la pantalla encendida.'
-  }
+  }catch{ /* Algunos celulares lo niegan hasta el primer toque o con poca batería. */ }
+  asking=false
+  showAwake()
 }
 $('awake').onclick=async()=>{
-  if(wake){
-    keepAwake=false
-    await wake.release()
-    $('notice').textContent=''
-  }else{
-    keepAwake=true
-    await updateWake()
-  }
+  keepAwake=!wake
+  setting('pantalla',keepAwake?'si':'no')
+  if(wake) await wake.release()
+  else await updateWake()
+  $('notice').textContent=wake?'La pantalla queda encendida mientras leen.':
+    keepAwake?'Este celular no permite dejar la pantalla encendida. Puedes cambiarlo en sus ajustes de pantalla.':'La pantalla se apagará como siempre.'
 }
+updateWake()
+document.addEventListener('click',e=>{ if(!e.target.closest('#awake')) updateWake() })
+window.addEventListener('scroll',updateWake)
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden) save()
-  else updateWake()
+  if(document.hidden) return save()
+  updateWake()
+  const now=novenaDay()
+  if(now===current) return
+  current=now
+  offerToday()
 })
 let ready=false
 function connection(){
@@ -268,7 +293,8 @@ function connection(){
 }
 function networkChange(){
   connection()
-  if(step===6) showSong(song,karaoke)
+  // Un corte breve no debe reiniciar el video que ya está sonando.
+  if(step===6 && navigator.onLine && !$('player').querySelector('iframe')) showSong(song,karaoke)
 }
 window.addEventListener('online',networkChange)
 window.addEventListener('offline',networkChange)
