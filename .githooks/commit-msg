@@ -1,0 +1,2 @@
+#!/bin/sh
+node guardas/revisar.mjs --mensaje "$1"

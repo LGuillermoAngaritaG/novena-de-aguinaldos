@@ -1,0 +1,19 @@
+{
+  "name": "mi-novena",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
+    "revisar": "eslint . && node guardas/revisar.mjs",
+    "test": "node --test pruebas/*.test.mjs",
+    "publicado": "node pruebas/publicado.mjs"
+  },
+  "devDependencies": {
+    "@eslint/css": "^2.0.1",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "parse5": "^8.1.1",
+    "playwright": "^1.66.1"
+  }
+}

@@ -8,11 +8,12 @@ Guía de la Novena de Aguinaldos de Colombia para leer en familia del 16 al 24 d
 
 1. Haz un fork y clona tu copia.
 2. En la carpeta del proyecto ejecuta `python3 -m http.server 8000` y visita http://localhost:8000.
-3. Edita las lecturas en `lecturas.js`, los villancicos en `canciones.js` y sus fuentes en `FUENTES.md`, la navegación en `app.js`, la estructura en `index.html` o el diseño en `estilos.css`.
-4. Si cambias recursos, incrementa la versión de caché en `sw.js`, pon el mismo número en cada `?v=` de `index.html`, `estilos.css` y `app.js`, y añade los archivos nuevos al listado.
-5. Prueba los nueve días en móvil y escritorio, el cambio de letra y el modo oscuro. Envía un pull request con una descripción de los cambios.
+3. Ejecuta `npm install`. Desde entonces cada commit se revisa solo. Las reglas están en `guardas`.
+4. Edita las lecturas en `lecturas.js`, los villancicos en `canciones.js` y sus fuentes en `FUENTES.md`, la navegación en `app.js`, las funciones del navegador en `base.js`, la estructura en `index.html` o el diseño en `estilos.css`.
+5. Para probar en tu computador, ejecuta `npx playwright install` una vez y luego `npm test`. Con `NAVEGADOR=webkit` o `NAVEGADOR=firefox` se prueba en otro navegador.
+6. Envía un pull request con una descripción de los cambios.
 
-GitHub Pages publica la raíz de main sin compilación. La página guarda las preferencias, el último paso, la canción y la posición de lectura en el navegador. Cada villancico trae su letra y un enlace a un video. No se pide nada a YouTube hasta que alguien toca el enlace.
+Al llegar un cambio a main, GitHub lo revisa y lo prueba en Chrome, Firefox y el motor de Safari, y solo lo publica si todo pasa. El sitio no se compila. `npm run publicado` comprueba la página ya publicada y guarda imágenes. La página guarda las preferencias, el último paso, la canción y la posición de lectura en el navegador. Cada villancico trae su letra y un enlace a un video. No se pide nada a YouTube hasta que alguien toca el enlace.
 
 ## Créditos
 

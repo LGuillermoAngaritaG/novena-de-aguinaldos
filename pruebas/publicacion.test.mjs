@@ -27,7 +27,7 @@ const savedVersions=async()=>{
 }
 
 test('la copia sin conexión incluye todos los archivos del sitio',()=>{
-  const listed=[...readFileSync(root+'/sw.js','utf8').matchAll(/^  "([^"]+)"/gm)].map(m=>m[1]).filter(f=>f!=='./')
+  const listed=[...readFileSync(root+'/sw.js','utf8').matchAll(/^ {2}"([^"]+)"/gm)].map(m=>m[1]).filter(f=>f!=='./')
   for(const file of listed) assert.ok(existsSync(root+'/'+file),file)
   const needed=readdirSync(root+'/assets').filter(f=>!f.endsWith('.txt')).map(f=>'assets/'+f)
   for(const file of needed) assert.ok(listed.includes(file),file)
@@ -38,16 +38,6 @@ test('la novena abre sin internet y muestra las lecturas',offline,async t=>{
   await page.context().setOffline(true)
   await page.goto(url+'?enlace=whatsapp#dia-9-consideracion')
   assert.match(await page.textContent('#title'),/El nacimiento del Salvador$/)
-})
-test('un celular viejo entiende el código',()=>{
-  for(const file of ['base.js','app.js','lecturas.js','canciones.js','sw.js']) assert.doesNotMatch(readFileSync(root+'/'+file,'utf8'),/\?\.[a-zA-Z([]|\?\?|replaceAll/,file)
-})
-test('la versión de los enlaces y la de la copia sin conexión son la misma',()=>{
-  const version=published()
-  const links=[...readFileSync(root+'/index.html','utf8').matchAll(/(?:src|href)="[^"]+\.(?:js|css)([^"]*)"/g)].map(m=>m[1])
-  assert.ok(links.length===5)
-  for(const link of links) assert.equal(link,'?v='+version)
-  for(const file of ['base.js','app.js','estilos.css']) assert.ok(readFileSync(root+'/'+file,'utf8').includes('?v='+version),file)
 })
 test('después de publicar basta abrir una vez para ver la versión nueva',async t=>{
   served.older=true

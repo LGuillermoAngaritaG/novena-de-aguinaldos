@@ -108,7 +108,7 @@ test('las letras de todos los villancicos abren sin internet',offline,async t=>{
   assert.deepEqual(await checkSongs(page),complete)
 })
 test('cada villancico tiene documentados la fuente de su letra y su video',()=>{
-  const listed=[...readFileSync(root+'/canciones.js','utf8').matchAll(/^    name: '([^']+)', video: '([^']+)'/gm)].map(m=>m[1]+' '+m[2])
+  const listed=[...readFileSync(root+'/canciones.js','utf8').matchAll(/^ {4}name: '([^']+)', video: '([^']+)'/gm)].map(m=>m[1]+' '+m[2])
   const rows=readFileSync(root+'/FUENTES.md','utf8').split('\n').map(line=>line.match(/^\| ([^|]+) \|.*youtube\.com\/watch\?v=([\w-]{11})\)/)).filter(Boolean).map(m=>m[1]+' '+m[2])
   assert.equal(listed.length,27)
   assert.deepEqual(rows.sort(),listed.sort())

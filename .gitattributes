@@ -1,0 +1,9 @@
+.git* export-ignore
+.githooks export-ignore
+.github export-ignore
+AGENTS.md export-ignore
+eslint.config.mjs export-ignore
+guardas export-ignore
+package.json export-ignore
+package-lock.json export-ignore
+pruebas export-ignore
