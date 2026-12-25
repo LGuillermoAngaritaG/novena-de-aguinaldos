@@ -1,5 +1,4 @@
 document.documentElement.dataset.version='?v=14'
-const $ = id => document.getElementById(id)
 const steps = [
   ['inicio','Oración para todos los días'],
   ['consideracion','Consideración del día'],
@@ -9,6 +8,7 @@ const steps = [
   ['gozos','Gozos navideños'],
   ['villancicos','Villancicos']
 ]
+const lastPrayer = steps.findIndex(([slug])=>slug==='nino')
 const oldSteps = ['inicio','consideracion','maria','jose','nino','gozos','villancicos']
 const bogota = () => new Intl.DateTimeFormat('en-US',{timeZone:'America/Bogota',month:'numeric',day:'numeric'}).format().split('/').map(Number)
 function novenaDay(){
@@ -18,12 +18,7 @@ function novenaDay(){
 let current = novenaDay()
 const today = () => current || (bogota().join()==='12,25' ? 9 : 1)
 let day, step, song=0
-function setting(key,value){
-  try {
-    if(value===undefined) return localStorage.getItem(key)
-    localStorage.setItem(key,value)
-  } catch {}
-}
+const savedReading=()=>optional(()=>JSON.parse(setting('lectura')))
 function readingPlace(){
   const top=document.querySelector('.tools').getBoundingClientRect().bottom
   const blocks=Array.from($('content').children)
@@ -75,15 +70,11 @@ const position=()=>({hash:link(day,step),y:scrollY,place:readingPlace(),song:son
 function save(){
   const mark=position()
   place=mark.place
-  try{history.replaceState({...history.state,mark},'')}catch{}
+  optional(()=>history.replaceState({...history.state,mark},''))
   if(!unanswered) setting('lectura',JSON.stringify(mark))
 }
 let unanswered=false
-let timer
-window.addEventListener('scroll',()=>{
-  clearTimeout(timer)
-  timer=setTimeout(save,300)
-})
+window.addEventListener('scroll',later(300,save))
 let width=innerWidth
 window.addEventListener('resize',()=>{
   if(innerWidth===width) return
@@ -106,12 +97,11 @@ $('sing').onclick=$('music').onclick=()=>{
   else go(day,6,position())
 }
 function offerResume(){
-  let mark
-  try{mark=JSON.parse(setting('lectura'))}catch{return}
+  const mark=savedReading()
   const target=route(mark&&mark.hash)
   if(!target) return
   if(target.day===today() && target.step===0) return mark.y&&goTo(mark)
-  if(target.day<today() && target.step>=4) return
+  if(target.day<today() && target.step>=lastPrayer) return
   offer('Continuar · Día '+target.day+' · '+steps[target.step][1],()=>restore(mark))
   unanswered=true
 }
@@ -132,28 +122,28 @@ function goTo(mark){
   document.fonts.ready.then(move)
 }
 
-const paragraphs=t=>t.replace(/\n\nAmén\./g, ' Amén.').split('\n\n').map(p=>`<p>${p}</p>`).join('')
-const offering='<blockquote><small>Todos · Intención</small>Antes de empezar, cada persona dice en voz alta por quién o por qué ofrece la novena de hoy.</blockquote>'
-const cross='<blockquote><small>Todos · Señal de la cruz</small>En el nombre del Padre, del Hijo y del Espíritu Santo. Amén.</blockquote>'
+const paragraphs=t=>t.replace(/\n\nAmén\./g, ' Amén.').split('\n\n').map(p=>html`<p>${p}</p>`)
+const offering=html`<blockquote><small>Todos · Intención</small>Antes de empezar, cada persona dice en voz alta por quién o por qué ofrece la novena de hoy.</blockquote>`
+const cross=html`<blockquote><small>Todos · Señal de la cruz</small>En el nombre del Padre, del Hijo y del Espíritu Santo. Amén.</blockquote>`
+const petition=html`<blockquote>Presenta en silencio la gracia que más necesitas.</blockquote>`
 function reading(key){
   const {dias,oraciones,cierre,gozos}=lecturas
-  if(key==='consideracion') return paragraphs(dias[day-1].texto)+'<small>Guarden un momento de silencio y compartan su reflexión.</small>'
+  if(key==='consideracion') return html`${paragraphs(dias[day-1].texto)}<small>Guarden un momento de silencio y compartan su reflexión.</small>`
   if(key==='gozos'){
-    const response='<blockquote><small>Todos · Estribillo</small>Dulce Jesús mío, mi Niño adorado,\n¡ven a nuestras almas! ¡Ven, no tardes tanto!</blockquote>'
-    return response+gozos.map((g,i)=>`<small>Guía · ${i+1} de ${gozos.length}</small><p>${g}</p>`+(i<gozos.length-1?response:'')).join('')
+    const response=html`<blockquote><small>Todos · Estribillo</small>Dulce Jesús mío, mi Niño adorado,\n¡ven a nuestras almas! ¡Ven, no tardes tanto!</blockquote>`
+    return html`${response}${gozos.map((g,i)=>html`<small>Guía · ${i+1} de ${gozos.length}</small><p>${g}</p>${i<gozos.length-1?response:''}`)}`
   }
-  if(key==='villancicos') return `
-    ${history.state&&history.state.back?'<button id="back">← Volver a la lectura</button>':''}
+  if(key==='villancicos') return html`
+    ${history.state&&history.state.back?html`<button id="back">← Volver a la lectura</button>`:''}
     <button id="choose" aria-controls="songs"><i style="--i:url(assets/music-2.svg)"></i>${songs.length} villancicos con letra y video<i style="--i:url(assets/chevron-down.svg)"></i></button>
-    <div id="songs">${songs.map(({name})=>`<button>${name}</button>`).join('')}</div>
+    <div id="songs">${songs.map(({name})=>html`<button>${name}</button>`)}</div>
     <h3 id="songName" tabindex="-1"></h3>
     <div id="video"></div><div id="lyrics"></div>
     <div id="another"><button id="other">Elegir otro</button><button id="following"></button></div>`
   const [text,end=cierre]=oraciones[{inicio:0,maria:1,jose:2,nino:3}[key]]
   const [note,...rest]=end.split('\n\n')
-  return (key==='inicio'?offering+cross:key==='nino'?'<blockquote>Presenta en silencio la gracia que más necesitas.</blockquote>':'')+
-    paragraphs(text)+'<blockquote><small>'+note+'</small>'+
-    paragraphs(rest.join(' ').replace(/Amén\. /g,'Amén.\n\n'))+'</blockquote>'+(key==='nino'?cross:'')
+  const closing=paragraphs(rest.join(' ').replace(/Amén\. /g,'Amén.\n\n'))
+  return html`${key==='inicio'?[offering,cross]:key==='nino'?petition:''}${paragraphs(text)}<blockquote><small>${note}</small>${closing}</blockquote>${key==='nino'?cross:''}`
 }
 function showSong(index){
   song=index
@@ -162,29 +152,28 @@ function showSong(index){
   Array.from($('songs').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===song))
   $('following').textContent='Siguiente: '+songs[(song+1)%songs.length].name
   showVideo()
-  const refrain=chorus?`<blockquote><small>Coro</small><p>${chorus}</p></blockquote>`:''
-  $('lyrics').innerHTML=(startChorus?refrain:'')+verses.map((v,i)=>`<small>Estrofa ${i+1}</small><p>${v}</p>${refrain}`).join('')+
-    `<small class="note">Letra: ${source}</small>`
+  const refrain=chorus?html`<blockquote><small>Coro</small><p>${chorus}</p></blockquote>`:''
+  fill('lyrics',html`${startChorus?refrain:''}${verses.map((v,i)=>html`<small>Estrofa ${i+1}</small><p>${v}</p>${refrain}`)}<small class="note">Letra: ${source}</small>`)
   save()
 }
 function showVideo(){
   const {video,channel,note='La grabación puede variar.'}=songs[song]
-  $('video').innerHTML=navigator.onLine?
-    `<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${video}">Ver el video en YouTube ↗</a><small class="note">Canal: ${channel}. Se abre en otra pestaña y necesita internet. ${note}</small>`:
-    '<small class="note">Sin conexión. El video necesita internet; la letra completa está aquí.</small>'
+  fill('video',navigator.onLine?
+    html`<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${video}">Ver el video en YouTube ↗</a><small class="note">Canal: ${channel}. Se abre en otra pestaña y necesita internet. ${note}</small>`:
+    html`<small class="note">Sin conexión. El video necesita internet; la letra completa está aquí.</small>`)
 }
 function showList(open){
   $('choose').setAttribute('aria-expanded',open)
   $('songs').hidden=!open
 }
-function below(element){
+function showUnderBar(element){
   scrollTo(0,scrollY+element.getBoundingClientRect().top-document.querySelector('.tools').offsetHeight-8)
   element.focus({preventScroll:true})
 }
 function chooseSong(index){
   showList(false)
   showSong(index)
-  below($('songName'))
+  showUnderBar($('songName'))
 }
 function render(initial=false,mark=null){
   const target=route(location.hash) || {day:today(),step:0}
@@ -195,27 +184,27 @@ function render(initial=false,mark=null){
   $('resume').hidden=true
   unanswered=false
   $('toggle').setAttribute('aria-expanded','false')
-  $('days').innerHTML=lecturas.dias.map((_,i)=>`<button aria-current="${day===i+1?'date':'false'}">Día ${i+1}<span>${16+i} dic</span></button>`).join('')
+  fill('days',html`${lecturas.dias.map((_,i)=>html`<button aria-current="${day===i+1?'date':'false'}">Día ${i+1}<span>${16+i} dic</span></button>`)}`)
   Array.from($('days').children).forEach((b,i)=>b.onclick=()=>go(i+1,0))
-  $('steps').innerHTML=steps.map(([,name],i)=>`<button aria-current="${step===i?'step':'false'}"><span>${i+1}</span>${name}</button>`).join('')
+  fill('steps',html`${steps.map(([,name],i)=>html`<button aria-current="${step===i?'step':'false'}"><span>${i+1}</span>${name}</button>`)}`)
   Array.from($('steps').children).forEach((b,i)=>b.onclick=()=>go(day,i,i===6&&step!==6?position():null))
   $('progress').textContent='Día '+day+'  ·  Paso '+(step+1)+' de 7'
-  $('title').innerHTML=key==='consideracion'?'<small>Lectura · Consideración del día</small> '+lecturas.dias[day-1].titulo:label
+  fill('title',key==='consideracion'?html`<small>Lectura · Consideración del día</small> ${lecturas.dias[day-1].titulo}`:html`${label}`)
   $('share').href='https://wa.me/?text='+encodeURIComponent(`Te invito a rezar la Novena de Navidad · Día ${day}, ${day+15} de diciembre. `+new URL(link(day,0),location.href))
-  $('content').innerHTML=reading(key)
+  fill('content',reading(key))
   $('side').src=$('scene').src='assets/paso-'+key+'.webp'
   if(key==='villancicos'){
     if($('back')) $('back').onclick=()=>restore(history.state.back)
     Array.from($('songs').children).forEach((b,i)=>b.onclick=()=>chooseSong(i))
     $('choose').onclick=()=>showList($('songs').hidden)
-    $('other').onclick=()=>{ showList(true); below($('choose')) }
+    $('other').onclick=()=>{ showList(true); showUnderBar($('choose')) }
     $('following').onclick=()=>chooseSong((song+1)%songs.length)
     const chosen=mark?songs.findIndex(s=>s.name===mark.song):-1
     showList(chosen<0)
     showSong(Math.max(chosen,0))
   }
-  $('actions').innerHTML=(step>0?'<button id="prev"><i style="--i:url(assets/arrow-left.svg)"></i>Anterior</button>':'')+
-    `<button id="next">${step<6?'Siguiente paso':day<9?'Ir al día '+(day+1):'Volver al inicio'}<i style="--i:url(assets/arrow-right.svg)"></i></button>`
+  const previous=step>0?html`<button id="prev"><i style="--i:url(assets/arrow-left.svg)"></i>Anterior</button>`:''
+  fill('actions',html`${previous}<button id="next">${step<6?'Siguiente paso':day<9?'Ir al día '+(day+1):'Volver al inicio'}<i style="--i:url(assets/arrow-right.svg)"></i></button>`)
   if($('prev')) $('prev').onclick=()=>go(day,step-1)
   $('next').onclick=()=>step<6?go(day,step+1):go(Math.min(day+1,9),0)
   const active=$('days').children[day-1]
@@ -232,8 +221,7 @@ function render(initial=false,mark=null){
 history.scrollRestoration='manual'
 window.onpopstate=()=>render(false,history.state&&history.state.mark)
 if(location.search.includes('nueva=')) history.replaceState(history.state,'',location.pathname+location.hash)
-let saved
-try{saved=JSON.parse(setting('lectura'))}catch{}
+const saved=savedReading()
 render(true,saved&&saved.hash===location.hash?saved:null)
 
 function focusMode(on){
@@ -243,13 +231,11 @@ function focusMode(on){
   $('full').title=on?'Salir de pantalla completa':'Pantalla completa'
   scrollBy(0,$('reader').getBoundingClientRect().top-Math.min(offset,0))
 }
-$('full').onclick=async()=>{
+$('full').onclick=()=>{
   const on=!document.body.classList.contains('focus')
   focusMode(on)
-  try{
-    if(on) await document.documentElement.requestFullscreen()
-    else if(document.fullscreenElement) await document.exitFullscreen()
-  }catch{}
+  if(on) optional(()=>document.documentElement.requestFullscreen())
+  else if(document.fullscreenElement) optional(()=>document.exitFullscreen())
 }
 document.addEventListener('fullscreenchange',()=>{
   if(!document.fullscreenElement) focusMode(false)
@@ -258,22 +244,20 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.body.classList.contains('focus')) focusMode(false)
 })
 
-let wake, asking=false, keepAwake=setting('pantalla')!=='no', idle
+let wake, asking=false, keepAwake=setting('pantalla')!=='no'
+const letScreenSleep=later(30*60*1000,()=>{ if(wake) wake.release() })
 function showAwake(){
   $('awake').setAttribute('aria-pressed',!!wake)
 }
 async function updateWake(){
-  clearTimeout(idle)
-  idle=setTimeout(()=>{ if(wake) wake.release() },30*60*1000)
+  letScreenSleep()
   if(!keepAwake || document.hidden || wake || asking) return
   asking=true
-  try{
-    wake=await navigator.wakeLock.request('screen')
-    wake.addEventListener('release',()=>{
-      wake=null
-      showAwake()
-    },{once:true})
-  }catch{}
+  wake=await optional(()=>navigator.wakeLock.request('screen'))
+  if(wake) wake.addEventListener('release',()=>{
+    wake=null
+    showAwake()
+  },{once:true})
   asking=false
   showAwake()
 }

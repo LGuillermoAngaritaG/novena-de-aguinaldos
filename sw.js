@@ -6,6 +6,7 @@ const files=[
   "estilos.css",
   "lecturas.js",
   "canciones.js",
+  "base.js",
   "app.js",
   "assets/arrow-left.svg",
   "assets/arrow-right.svg",
@@ -39,7 +40,7 @@ self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(version)
     await cache.addAll(files.map(file=>new Request(file,{cache:'reload'})))
-    for(const file of ['./','index.html','estilos.css','app.js']){
+    for(const file of ['./','index.html','estilos.css','base.js','app.js']){
       const text=await (await cache.match(file)).text()
       if(text.includes('?v='+version.slice(prefix.length))) continue
       await caches.delete(version)
@@ -53,11 +54,12 @@ self.addEventListener('activate',event=>{
     const old=(await caches.keys()).filter(name=>name.startsWith(prefix)&&name!==version)
     for(const name of old) await caches.delete(name)
     await self.clients.claim()
-    if(!old.length||Date.now()-born>10000) return
+    const justOpened=Date.now()-born<=10000
+    if(!old.length||!justOpened) return
     for(const client of await self.clients.matchAll({type:'window'})){
       const url=new URL(client.url)
       url.searchParams.set('nueva',version.slice(prefix.length))
-      client.navigate(url).catch(()=>{})
+      client.navigate(url).catch(error=>console.debug('La página se cerró antes de actualizarse',error))
     }
   })())
 })

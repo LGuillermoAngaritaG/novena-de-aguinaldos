@@ -68,6 +68,13 @@ test('una lectura guardada con el orden anterior abre la misma oración',async t
     assert.equal(await page.textContent('#progress'),`Día 9  ·  Paso ${step} de 7`)
   }
 })
+test('un texto ajeno se muestra como texto y nunca como HTML',async t=>{
+  const page=await open(t)
+  await page.evaluate(()=>fill('notice',html`<b>${'<img src=x onerror="window.broken=true">'}</b>${['<i>',1]}`))
+  assert.equal(await page.textContent('#notice'),'<img src=x onerror="window.broken=true"><i>1')
+  assert.deepEqual(await page.evaluate(()=>[document.querySelectorAll('#notice *').length,window.broken]),[1,undefined])
+  assert.match(await page.evaluate(()=>{ try{ fill('notice','<b>suelto</b>') }catch(error){ return error.message } }),/solo recibe html/)
+})
 test('los enlaces numéricos antiguos conservan su destino',async t=>{
   for(const [number,title] of [[1,/^Oración para todos los días$/],[2,/La humanidad del Niño Jesús$/],[3,/^Oración a la Virgen María$/],[4,/^Oración a San José$/],[5,/^Oración al Niño Jesús$/],[6,/^Gozos navideños$/],[7,/^Villancicos$/]]){
     const page=await open(t,'#dia-3-paso-'+number)
