@@ -1,4 +1,4 @@
-// Versión del sitio, que sw.js comprueba al guardar: ?v=13
+document.documentElement.dataset.version='?v=14'
 const $ = id => document.getElementById(id)
 const steps = [
   ['inicio','Oración para todos los días'],
@@ -10,14 +10,12 @@ const steps = [
   ['villancicos','Villancicos']
 ]
 const oldSteps = ['inicio','consideracion','maria','jose','nino','gozos','villancicos']
-// Día de la novena según la hora de Bogotá, o 0 fuera del 16 al 24 de diciembre.
 const bogota = () => new Intl.DateTimeFormat('en-US',{timeZone:'America/Bogota',month:'numeric',day:'numeric'}).format().split('/').map(Number)
 function novenaDay(){
   const [month,date] = bogota()
   return month===12 && date>=16 && date<=24 ? date-15 : 0
 }
 let current = novenaDay()
-// El 25 sigue en la última noche: muchas familias terminan después de medianoche o viven en otro huso horario.
 const today = () => current || (bogota().join()==='12,25' ? 9 : 1)
 let day, step, song=0
 function setting(key,value){
@@ -26,7 +24,6 @@ function setting(key,value){
     localStorage.setItem(key,value)
   } catch {}
 }
-// El párrafo que se lee bajo la barra y cuánto de él ya pasó. Sirve aunque cambie la letra o el ancho.
 function readingPlace(){
   const top=document.querySelector('.tools').getBoundingClientRect().bottom
   const blocks=Array.from($('content').children)
@@ -55,7 +52,6 @@ function resize(size){
 resize(Number(setting('letra'))||22)
 $('less').onclick=()=>resize(parseInt($('content').style.fontSize)-2)
 $('more').onclick=()=>resize(parseInt($('content').style.fontSize)+2)
-// El cuerpo ya llega claro u oscuro desde index.html, para que no destelle de noche.
 const dark=()=>document.body.classList.contains('dark')
 $('theme').setAttribute('aria-pressed',dark())
 $('theme').onclick=()=>{
@@ -66,7 +62,6 @@ $('help').onclick=()=>document.querySelector('dialog').showModal()
 $('close').onclick=()=>document.querySelector('dialog').close()
 $('toggle').onclick=()=>$('toggle').setAttribute('aria-expanded',$('toggle').getAttribute('aria-expanded')!=='true')
 
-// Los enlaces anteriores conservan su destino aunque cambie el orden de lectura.
 function route(hash){
   if(typeof hash!=="string") return null
   const m=hash.match(/^#dia-([1-9])-(?:paso-([1-7])|([a-z]+))$/)
@@ -80,10 +75,9 @@ const position=()=>({hash:link(day,step),y:scrollY,place:readingPlace(),song:son
 function save(){
   const mark=position()
   place=mark.place
-  try{history.replaceState({...history.state,mark},'')}catch{ /* Safari limita cuántas veces se guarda por minuto. */ }
+  try{history.replaceState({...history.state,mark},'')}catch{}
   if(!unanswered) setting('lectura',JSON.stringify(mark))
 }
-// Mientras se ofrece continuar, no se pisa la lectura guardada.
 let unanswered=false
 let timer
 window.addEventListener('scroll',()=>{
@@ -117,7 +111,6 @@ function offerResume(){
   const target=route(mark&&mark.hash)
   if(!target) return
   if(target.day===today() && target.step===0) return mark.y&&goTo(mark)
-  // Tras la oración al Niño Jesús la novena de ese día ya se rezó.
   if(target.day<today() && target.step>=4) return
   offer('Continuar · Día '+target.day+' · '+steps[target.step][1],()=>restore(mark))
   unanswered=true
@@ -156,7 +149,6 @@ function reading(key){
     <h3 id="songName" tabindex="-1"></h3>
     <div id="video"></div><div id="lyrics"></div>
     <div id="another"><button id="other">Elegir otro</button><button id="following"></button></div>`
-  // Solo la oración a la Virgen María trae su propio cierre.
   const [text,end=cierre]=oraciones[{inicio:0,maria:1,jose:2,nino:3}[key]]
   const [note,...rest]=end.split('\n\n')
   return (key==='inicio'?offering+cross:key==='nino'?'<blockquote>Presenta en silencio la gracia que más necesitas.</blockquote>':'')+
@@ -175,7 +167,6 @@ function showSong(index){
     `<small class="note">Letra: ${source}</small>`
   save()
 }
-// Un enlace común: no se pide nada a YouTube hasta que alguien lo toca.
 function showVideo(){
   const {video,channel,note='La grabación puede variar.'}=songs[song]
   $('video').innerHTML=navigator.onLine?
@@ -186,7 +177,6 @@ function showList(open){
   $('choose').setAttribute('aria-expanded',open)
   $('songs').hidden=!open
 }
-// Lleva lo elegido justo debajo de la barra, para que todos lean desde el comienzo.
 function below(element){
   scrollTo(0,scrollY+element.getBoundingClientRect().top-document.querySelector('.tools').offsetHeight-8)
   element.focus({preventScroll:true})
@@ -213,7 +203,6 @@ function render(initial=false,mark=null){
   $('title').innerHTML=key==='consideracion'?'<small>Lectura · Consideración del día</small> '+lecturas.dias[day-1].titulo:label
   $('share').href='https://wa.me/?text='+encodeURIComponent(`Te invito a rezar la Novena de Navidad · Día ${day}, ${day+15} de diciembre. `+new URL(link(day,0),location.href))
   $('content').innerHTML=reading(key)
-  // Una sola de las dos se ve: junto a los pasos si hay espacio, o después de la lectura.
   $('side').src=$('scene').src='assets/paso-'+key+'.webp'
   if(key==='villancicos'){
     if($('back')) $('back').onclick=()=>restore(history.state.back)
@@ -221,7 +210,6 @@ function render(initial=false,mark=null){
     $('choose').onclick=()=>showList($('songs').hidden)
     $('other').onclick=()=>{ showList(true); below($('choose')) }
     $('following').onclick=()=>chooseSong((song+1)%songs.length)
-    // Lo guardado antes de la versión 12 trae un número de otra lista: entonces se elige de nuevo.
     const chosen=mark?songs.findIndex(s=>s.name===mark.song):-1
     showList(chosen<0)
     showSong(Math.max(chosen,0))
@@ -243,7 +231,6 @@ function render(initial=false,mark=null){
 }
 history.scrollRestoration='manual'
 window.onpopstate=()=>render(false,history.state&&history.state.mark)
-// La marca que deja la actualización no debe quedar en los enlaces que se comparten.
 if(location.search.includes('nueva=')) history.replaceState(history.state,'',location.pathname+location.hash)
 let saved
 try{saved=JSON.parse(setting('lectura'))}catch{}
@@ -262,7 +249,7 @@ $('full').onclick=async()=>{
   try{
     if(on) await document.documentElement.requestFullscreen()
     else if(document.fullscreenElement) await document.exitFullscreen()
-  }catch{ /* El modo de lectura también funciona sin pantalla completa nativa. */ }
+  }catch{}
 }
 document.addEventListener('fullscreenchange',()=>{
   if(!document.fullscreenElement) focusMode(false)
@@ -286,7 +273,7 @@ async function updateWake(){
       wake=null
       showAwake()
     },{once:true})
-  }catch{ /* Algunos celulares lo niegan hasta el primer toque o con poca batería. */ }
+  }catch{}
   asking=false
   showAwake()
 }

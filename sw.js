@@ -1,5 +1,5 @@
 const prefix='mi-novena-'+self.registration.scope+'-'
-const version=prefix+'13'
+const version=prefix+'14'
 const files=[
   "./",
   "index.html",
@@ -34,13 +34,11 @@ const files=[
   "assets/sun.svg",
   "assets/x.svg"
 ]
-// «reload» evita guardar una mezcla de archivos viejos y nuevos tras publicar.
 const born=Date.now()
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(version)
     await cache.addAll(files.map(file=>new Request(file,{cache:'reload'})))
-    // Recién publicado, GitHub puede entregar todavía algún archivo viejo. Entonces sigue la copia anterior y se intenta la próxima vez.
     for(const file of ['./','index.html','estilos.css','app.js']){
       const text=await (await cache.match(file)).text()
       if(text.includes('?v='+version.slice(prefix.length))) continue
@@ -55,8 +53,6 @@ self.addEventListener('activate',event=>{
     const old=(await caches.keys()).filter(name=>name.startsWith(prefix)&&name!==version)
     for(const name of old) await caches.delete(name)
     await self.clients.claim()
-    // Quien ya tenía la página la ve cambiar a la versión nueva recién abierta.
-    // Si la descarga tardó, no se interrumpe la lectura: cambia la próxima vez.
     if(!old.length||Date.now()-born>10000) return
     for(const client of await self.clients.matchAll({type:'window'})){
       const url=new URL(client.url)

@@ -1,5 +1,3 @@
-// Versiones para leer en familia. Los arreglos cantados pueden variar.
-// Cada villancico trae la letra completa, de dominio público, y un video que la canta. De dónde sale cada uno: FUENTES.md.
 const songs = [
   {
     name: 'Noche de paz', video: '2IS1RGSebz4', channel: 'Art Aguilera',
