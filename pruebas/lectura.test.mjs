@@ -12,6 +12,23 @@ test('cambiar el tamaño de la letra o girar el celular no pierde la lectura',as
   await page.evaluate(()=>window.turned.then(()=>{}))
   assert.equal(await firstBlockUnderBar(page),13)
 })
+test('guardar el lugar a mitad de un giro del celular no lo cambia',async t=>{
+  const page=await open(t,'#dia-9-gozos')
+  await readTo(page,13)
+  await page.evaluate(()=>{
+    Object.defineProperties(window,{innerWidth:{value:844},innerHeight:{value:390}})
+    $('content').style.width='844px'
+    save()
+    dispatchEvent(new Event('resize'))
+  })
+  assert.equal(await firstBlockUnderBar(page),13)
+})
+test('acercar la página con dos dedos no impide guardar el lugar',async t=>{
+  const page=await open(t,'#dia-9-gozos')
+  await page.evaluate(()=>Object.defineProperties(window,{innerWidth:{value:195},innerHeight:{value:422}}))
+  await readTo(page,13)
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.lectura).place.index),13)
+})
 test('volver atrás regresa al mismo párrafo',async t=>{
   const page=await open(t,'#dia-9-consideracion')
   await readTo(page,8)

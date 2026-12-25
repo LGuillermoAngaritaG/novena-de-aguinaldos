@@ -35,6 +35,8 @@ function returnTo(place){
   scrollTo(0,scrollY+box.top+place.part*box.height-top)
 }
 let place=null
+const sideways=()=>innerWidth>innerHeight
+let width=innerWidth, wasSideways=sideways()
 function resize(size){
   size=Math.min(38,Math.max(16,size))
   const before=$('content').children.length?readingPlace():null
@@ -68,6 +70,8 @@ function route(hash){
 const link=(d,s)=>'#dia-'+d+'-'+steps[s][0]
 const position=()=>({hash:link(day,step),y:scrollY,place:readingPlace(),song:songs[song].name})
 function save(){
+  const turning=sideways()!==wasSideways
+  if(turning) return
   const mark=position()
   place=mark.place
   optional(()=>history.replaceState({...history.state,mark},''))
@@ -75,8 +79,8 @@ function save(){
 }
 let unanswered=false
 window.addEventListener('scroll',later(300,save))
-let width=innerWidth
 window.addEventListener('resize',()=>{
+  wasSideways=sideways()
   if(innerWidth===width) return
   width=innerWidth
   if(place) returnTo(place)

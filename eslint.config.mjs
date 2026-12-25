@@ -33,7 +33,7 @@ export default defineConfig([
     'no-restricted-globals':['error',...Object.keys(globals.browser).map(name=>({name,message:'Este archivo solo guarda palabras. Lleva la lógica a app.js.'}))]
   }},
   {files:['pruebas/**','guardas/**','eslint.config.mjs'],languageOptions:{globals:globals.node}},
-  {files:['pruebas/**'],languageOptions:{globals:{...globals.browser,...words,...helpers,chooseSong:'readonly',locks:'readonly'}},rules:{
+  {files:['pruebas/**'],languageOptions:{globals:{...globals.browser,...words,...helpers,chooseSong:'readonly',locks:'readonly',save:'readonly'}},rules:{
     'no-restricted-syntax':['error',...fixedWaitsInTests],
     'no-restricted-globals':['error',...timerGlobals],
     'no-restricted-imports':['error',{paths:['node:timers','node:timers/promises'].map(name=>({name,message:'Sin esperas fijas. Espera el evento o la condición con waitForFunction.'}))}]
