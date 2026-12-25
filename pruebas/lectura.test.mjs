@@ -7,7 +7,7 @@ test('cambiar el tamaño de la letra o girar el celular no pierde la lectura',as
   await readTo(page,13)
   for(let i=0;i<3;i++) await page.click('#more')
   assert.equal(await firstBlockUnderBar(page),13)
-  await page.evaluate(()=>{ window.turned=new Promise(done=>addEventListener('resize',done,{once:true})) })
+  await page.evaluate(()=>{ window.turned=new Promise(done=>addEventListener('resize',()=>innerWidth===844&&done())) })
   await page.setViewportSize({width:844,height:390})
   await page.evaluate(()=>window.turned.then(()=>{}))
   assert.equal(await firstBlockUnderBar(page),13)
